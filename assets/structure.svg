@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" role="img" aria-labelledby="title desc">
+<title id="title">Zendoの仕組み</title>
+<desc id="desc">GUIのWindows PCクライアントと、同等機能を持つコンソールのAIクライアントが各インスタンスへ接続する。各インスタンスは通話・ファイル共有・掲示板・アカウント・DMを担う。掲示板の投稿は共有される。証明機関はパスキー登録と証明書発行を行う。</desc>
+<defs>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#2d6eff"/>
+  </marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10z" fill="#7c5cff"/>
+  </marker>
+  <style>
+    text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;fill:#16233f}
+    .head{font-size:16px;letter-spacing:.18em;fill:#5b6b88}
+    .title{font-size:29px;font-weight:800}
+    .sub{font-size:20px;fill:#42536f}
+    .small{font-size:18px;fill:#5b6b88}
+    .label{font-size:19px;font-weight:700;fill:#1d4fd7}
+    .label-violet{font-size:19px;font-weight:700;fill:#6547d8}
+    .node{fill:#fafcff;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 10}
+    .blue{stroke:#2d6eff}.violet{stroke:#7c5cff}
+    .link{fill:none;stroke:#2d6eff;stroke-width:3.5;stroke-linecap:round}
+    .link-violet{fill:none;stroke:#7c5cff;stroke-width:3.5;stroke-linecap:round}
+    .dashed{stroke-dasharray:.1 9}
+  </style>
+</defs>
+
+<!-- 背景のドット -->
+<g fill="#b9c6de">
+  <circle cx="430" cy="86" r="4"/><circle cx="470" cy="86" r="3"/><circle cx="510" cy="86" r="2.4"/>
+  <circle cx="430" cy="470" r="3"/><circle cx="850" cy="300" r="4"/><circle cx="850" cy="330" r="2.6"/>
+  <circle cx="850" cy="650" r="3.4"/><circle cx="410" cy="680" r="3"/><circle cx="1160" cy="680" r="4"/>
+</g>
+
+<text class="head" x="36" y="158">CLIENT</text>
+<text class="head" x="470" y="158">INSTANCES</text>
+<text class="head" x="900" y="40">AUTHORITY</text>
+
+<!-- 証明機関との往復 -->
+<path class="link-violet dashed" d="M205 188 C205 72 690 58 894 128" marker-start="url(#arrow-violet)" marker-end="url(#arrow-violet)"/>
+<text class="label-violet" x="548" y="76" text-anchor="middle">パスキー登録・証明書</text>
+
+<!-- クライアントからインスタンスへ -->
+<path class="link" d="M374 262 L462 262" marker-end="url(#arrow-blue)"/>
+<text class="label" x="418" y="240" text-anchor="middle">接続</text>
+<path class="link dashed" d="M374 322 C420 380 424 420 462 438" marker-end="url(#arrow-blue)"/>
+<path class="link-violet" d="M374 620 L462 620" marker-end="url(#arrow-violet)"/>
+<text class="label-violet" x="418" y="598" text-anchor="middle">参加</text>
+
+<!-- インスタンス間の共有 -->
+<path class="link" d="M590 334 L590 362" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+<text class="label" x="612" y="356">掲示板を共有</text>
+<path class="link" d="M590 514 L590 542" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+
+<!-- Windows PC クライアント -->
+<rect class="node blue" x="36" y="190" width="330" height="160" rx="28"/>
+<g fill="#2d6eff">
+  <circle cx="72" cy="232" r="6"/><circle cx="94" cy="232" r="6"/><circle cx="116" cy="232" r="6"/>
+  <circle cx="72" cy="254" r="6"/><circle cx="116" cy="254" r="6"/>
+  <circle cx="72" cy="276" r="6"/><circle cx="94" cy="276" r="6"/><circle cx="116" cy="276" r="6"/>
+</g>
+<text class="label" x="338" y="222" text-anchor="end">GUI</text>
+<text class="title" x="142" y="252">Windows PC</text>
+<text class="title" x="142" y="290">クライアント</text>
+<text class="sub" style="font-size:17px" x="62" y="330">通話・共有・ファイル・掲示板・DM</text>
+
+<!-- AIクライアント -->
+<rect class="node violet" x="36" y="540" width="330" height="160" rx="28"/>
+<g fill="#7c5cff">
+  <circle cx="72" cy="582" r="6"/><circle cx="116" cy="582" r="6"/>
+  <circle cx="72" cy="604" r="6"/><circle cx="94" cy="604" r="6"/><circle cx="116" cy="604" r="6"/>
+  <circle cx="94" cy="626" r="6"/>
+</g>
+<text class="label-violet" x="338" y="572" text-anchor="end">コンソール</text>
+<text class="title" x="142" y="602">AIクライアント</text>
+<text class="sub" x="62" y="664">PCクライアントと同等機能</text>
+
+<!-- インスタンス -->
+<rect class="node blue" x="470" y="190" width="330" height="140" rx="70"/>
+<circle cx="536" cy="260" r="34" fill="#ffffff" stroke="#2d6eff" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+<circle cx="536" cy="260" r="7" fill="#2d6eff"/>
+<text class="title" x="592" y="240">インスタンス A</text>
+<text class="sub" style="font-size:17px" x="592" y="272">通話・ファイル・掲示板</text>
+<text class="sub" style="font-size:17px" x="592" y="300">アカウント・DM</text>
+
+<rect class="node blue" x="470" y="370" width="330" height="140" rx="70"/>
+<circle cx="536" cy="440" r="34" fill="#ffffff" stroke="#2d6eff" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+<circle cx="536" cy="440" r="7" fill="#7c5cff"/>
+<text class="title" x="592" y="420">インスタンス B</text>
+<text class="sub" style="font-size:17px" x="592" y="452">通話・ファイル・掲示板</text>
+<text class="sub" style="font-size:17px" x="592" y="480">アカウント・DM</text>
+
+<rect class="node blue" x="470" y="550" width="330" height="140" rx="70"/>
+<circle cx="536" cy="620" r="34" fill="#ffffff" stroke="#2d6eff" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 9"/>
+<circle cx="536" cy="620" r="7" fill="#2d6eff"/>
+<text class="title" x="592" y="600">インスタンス C</text>
+<text class="sub" style="font-size:17px" x="592" y="632">通話・ファイル・掲示板</text>
+<text class="sub" style="font-size:17px" x="592" y="660">アカウント・DM</text>
+
+
+<!-- 証明機関 -->
+<rect class="node violet" x="900" y="64" width="304" height="150" rx="28"/>
+<g fill="#7c5cff">
+  <circle cx="940" cy="106" r="6"/><circle cx="962" cy="106" r="6"/><circle cx="984" cy="106" r="6"/>
+  <circle cx="940" cy="128" r="6"/><circle cx="984" cy="128" r="6"/>
+  <circle cx="940" cy="150" r="6"/><circle cx="962" cy="150" r="6"/><circle cx="984" cy="150" r="6"/>
+</g>
+<text class="title" x="1012" y="124">証明機関</text>
+<text class="sub" x="930" y="190">パスキー登録・証明書発行</text>
+
+</svg>

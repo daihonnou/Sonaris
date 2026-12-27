@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendo</title>
+<link rel="icon" href="assets/favicon.svg?v=white" type="image/svg+xml">
+<meta name="description" content="セルフホスト型ボイスチャット。匿名掲示板付き。完全無料。">
+<style>
+:root{
+  --bg:#e8edf5; --panel:#fafcff; --ink:#16233f; --muted:#5b6b88;
+  --blue:#2d6eff; --blue-dark:#1d4fd7; --violet:#7c5cff;
+  --line:#b9c6de; --dot:#c3cfe4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
+  background-image:radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size:26px 26px;
+}
+a{color:inherit}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; letter-spacing:.08em}
+.wrap{max-width:1240px; margin:0 auto; padding:0 clamp(20px,5vw,64px)}
+header{
+  display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+  padding:26px 0 18px; border-bottom:2px dotted var(--line);
+}
+.logo{font-size:22px; font-weight:800; letter-spacing:.14em}
+.logo i{font-style:normal; color:var(--blue)}
+header nav{display:flex; gap:28px; font-size:13px; color:var(--muted)}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--blue-dark)}
+.hero{
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(28px,6vw,88px); padding:clamp(36px,6vw,76px) 0 56px;
+}
+h1{
+  margin:0; font-size:clamp(76px,13vw,176px); line-height:.92;
+  letter-spacing:.01em; font-weight:900;
+}
+.lead{margin:26px 0 0; font-size:clamp(17px,2vw,21px); line-height:1.9; max-width:26em}
+.lead b{color:var(--blue-dark)}
+.dotlogo{display:block; width:min(420px,88%); height:auto; margin-top:34px}
+.kicker{color:var(--violet); font-size:14px; margin:14px 0 10px}
+h2{margin:0 0 30px; font-size:clamp(30px,4vw,44px); line-height:1.25}
+.spec{border-top:2px dotted var(--line)}
+.spec div{
+  display:flex; justify-content:space-between; align-items:baseline; gap:32px;
+  padding:17px 2px 14px; border-bottom:2px dotted var(--line);
+}
+.spec dt{color:var(--muted); font-size:13px}
+.spec dd{margin:0; font-size:19px; font-weight:700; text-align:right}
+.cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px}
+.btn{
+  display:inline-block; padding:15px 34px; border-radius:999px; text-decoration:none;
+  font-weight:700; font-size:16px; border:2px dotted var(--blue);
+}
+.btn.primary{background:var(--blue); border:2px solid var(--blue); color:#fff}
+.btn.primary:hover{background:var(--blue-dark)}
+.btn.ghost{color:var(--blue-dark); background:transparent}
+.btn[aria-disabled="true"]{opacity:.55; pointer-events:none}
+.note{margin-top:14px; color:var(--muted); font-size:13px; line-height:1.8}
+.gauge{margin-top:44px}
+.gauge .cap{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:10px}
+.gauge canvas{display:block; width:100%; height:54px}
+section{padding:64px 0; border-top:2px dotted var(--line)}
+.sec-head{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); margin-bottom:12px}
+.sec-head p{margin:8px 0 0; line-height:2; color:#2c3a57; max-width:30em}
+.rows{border-top:2px dotted var(--line)}
+.rows div{
+  display:grid; grid-template-columns:180px 1fr auto; gap:28px; align-items:baseline;
+  padding:20px 2px 17px; border-bottom:2px dotted var(--line);
+}
+.rows .k{color:var(--muted); font-size:13px}
+.rows .v{font-size:18px; font-weight:700}
+.rows .d{color:var(--muted); font-size:14px; text-align:right}
+.bars{margin-top:40px}
+.bars .cap{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:10px}
+.bars canvas{display:block; width:100%; height:64px}
+.diagram{overflow-x:auto; padding:18px 0 8px}
+.diagram img{display:block; width:100%; min-width:820px; height:auto}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:2px dotted var(--line)}
+.steps div{padding:26px 28px 8px 2px; border-bottom:2px dotted var(--line)}
+.steps .n{color:var(--violet); font-size:13px}
+.steps h3{margin:12px 0 10px; font-size:20px}
+.steps p{margin:0 0 18px; line-height:1.95; color:#2c3a57; font-size:15px}
+footer{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  padding:30px 0 46px; border-top:2px dotted var(--line);
+  color:var(--muted); font-size:13px;
+}
+@media (max-width:820px){
+  .hero,.sec-head{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .rows div{grid-template-columns:110px 1fr}
+  .rows .d{grid-column:2; text-align:left}
+  header nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">ZENDO<i>.</i></div>
+  <nav class="mono">
+    <a href="#board">BOARD</a><a href="#structure">STRUCTURE</a><a href="#instance">INSTANCE</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>ZENDO</h1>
+    <p class="lead"><b>セルフホスト型ボイスチャット</b>。<br>匿名掲示板付き。完全無料。</p>
+    <img class="dotlogo" src="assets/dot-logo.svg" alt="ドットで描かれたZendoのロゴ">
+  </div>
+  <div>
+    <h2>仕様</h2>
+    <dl class="spec">
+      <div><dt class="mono">INSTANCE</dt><dd>Windows／Linux</dd></div>
+      <div><dt class="mono">VOICE</dt><dd>最大 128 kbps</dd></div>
+      <div><dt class="mono">SHARE</dt><dd>最大 1440p60</dd></div>
+      <div><dt class="mono">BOARD</dt><dd>匿名掲示板</dd></div>
+      <div><dt class="mono">PRICE</dt><dd>完全無料</dd></div>
+    </dl>
+    <div class="cta" id="download">
+      <a class="btn primary" href="https://github.com/daihonnou/Zendo/releases">ダウンロード</a>
+      <a class="btn ghost" href="#instance">インスタンスを立てる</a>
+    </div>
+    <div class="gauge">
+      <div class="cap mono"><span>VOICE</span><span>最大 128 kbps</span></div>
+      <canvas id="gauge" width="1200" height="108" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</div>
+
+<section id="spec">
+  <div class="sec-head">
+    <div><p class="kicker mono">01 — VOICE / SHARE</p><h2>声と画面</h2></div>
+    <p>通話・画面共有・テキスト・ファイル。</p>
+  </div>
+  <div class="rows">
+    <div><span class="k mono">VOICE</span><span class="v">最大 128 kbps</span><span class="d">既定 64</span></div>
+    <div><span class="k mono">SHARE</span><span class="v">最大 1440p60</span><span class="d">5〜60 fps</span></div>
+    <div><span class="k mono">PROCESSING</span><span class="v">エコー／ノイズ抑制</span><span class="d">切替可</span></div>
+    <div><span class="k mono">TEXT</span><span class="v">テキスト</span><span class="d">画像・動画・音声</span></div>
+    <div><span class="k mono">FILES</span><span class="v">ファイル共有</span><span class="d">上限は変更可</span></div>
+    <div><span class="k mono">OVERLAY</span><span class="v">オーバーレイ</span><span class="d">名前・発言・テキスト</span></div>
+  </div>
+  <div class="bars">
+    <div class="cap mono"><span>SHARE BITRATE</span><span>6,000 kbps</span></div>
+    <canvas id="bars" width="2400" height="128" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="board">
+  <div class="sec-head">
+    <div><p class="kicker mono">02 — BOARD</p><h2>掲示板</h2></div>
+    <p>タイトルごとにスレッド。投稿はインスタンス間で共有。</p>
+  </div>
+  <div class="rows">
+    <div><span class="k mono">TITLE</span><span class="v">Deadlock</span><span class="d">スレッド</span></div>
+    <div><span class="k mono">NAME</span><span class="v">既定で匿名</span><span class="d">表示名は変更可</span></div>
+    <div><span class="k mono">ACCOUNT</span><span class="v">パスキー必須</span><span class="d">スマホで登録</span></div>
+    <div><span class="k mono">SHARED</span><span class="v">インスタンス間で共有</span><span class="d">署名・証明書を確認</span></div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="sec-head">
+    <div><p class="kicker mono">03 — STRUCTURE</p><h2>仕組み</h2></div>
+    <p>インスタンスが通話・ファイル・掲示板・アカウント・DMを担う。掲示板は共有。</p>
+  </div>
+  <div class="diagram">
+    <img src="assets/structure.svg" alt="GUIのWindows PCクライアントと、同等機能を持つコンソールのAIクライアントが各インスタンスへ接続し、各インスタンスが通話・ファイル共有・掲示板・アカウント・DMを担い、掲示板の投稿が共有され、証明機関がパスキー登録と証明書発行を行う図">
+  </div>
+</section>
+
+<section id="instance">
+  <div class="sec-head">
+    <div><p class="kicker mono">04 — INSTANCE</p><h2>インスタンスを立てる</h2></div>
+    <p>単一バイナリ。Windows／Linux。</p>
+  </div>
+  <div class="steps">
+    <div><span class="n mono">STEP 01</span><h3>起動する</h3><p>ダウンロードして起動。設定コードを控える。</p></div>
+    <div><span class="n mono">STEP 02</span><h3>管理者になる</h3><p>接続し、設定コードで管理者登録。</p></div>
+    <div><span class="n mono">STEP 03</span><h3>招待する</h3><p>招待リンクを渡す。外部接続はポート転送。</p></div>
+  </div>
+  <div class="rows" style="margin-top:36px">
+    <div><span class="k mono">PORT</span><span class="v">TCP 47610</span><span class="d">UDP 47611〜47710</span></div>
+    <div><span class="k mono">CAPACITY</span><span class="v">既定 10人</span><span class="d">無制限</span></div>
+    <div><span class="k mono">UPDATE</span><span class="v">自動アップデート</span><span class="d"></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="mono">ZENDO — zendo.server-on.net</span>
+  <span><a href="https://zendo.server-on.net:18443/passkey">パスキー</a>　Copyright © Zendo. All rights reserved.</span>
+</footer>
+
+</div>
+<script>
+// ドットの密度が変わるゲージ
+(function(){
+  const c = document.getElementById('gauge'), x = c.getContext('2d');
+  const rows = 3, cols = 46;
+  for (let r = 0; r < rows; r++) {
+    for (let i = 0; i < cols; i++) {
+      const t = i / (cols - 1);
+      const rad = 1.5 + t * t * 9;
+      x.beginPath();
+      x.fillStyle = t > 0.72 ? '#7c5cff' : '#2d6eff';
+      x.arc(14 + i * ((c.width - 28) / (cols - 1)), 18 + r * 36, rad, 0, Math.PI * 2);
+      x.fill();
+    }
+  }
+})();
+// 棒が並び、端がドットに崩れる
+(function(){
+  const c = document.getElementById('bars'), x = c.getContext('2d');
+  const n = 72, w = c.width / n;
+  let seed = 47610;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    if (t < 0.78) {
+      x.fillStyle = '#2d6eff';
+      x.fillRect(i * w + 3, 8, w - 7, c.height - 16);
+    } else {
+      // 崩れる部分はドットの密度で表す
+      const density = 1 - (t - 0.78) / 0.22;
+      for (let gy = 12; gy < c.height - 8; gy += 15) {
+        for (let gx = i * w + 6; gx < (i + 1) * w - 4; gx += 15) {
+          if (rnd() > density) continue;
+          x.beginPath();
+          x.fillStyle = rnd() < 0.25 ? '#7c5cff' : '#2d6eff';
+          x.arc(gx, gy, 4.5, 0, Math.PI * 2);
+          x.fill();
+        }
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
