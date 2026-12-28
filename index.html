@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendo</title>
 <link rel="icon" href="assets/favicon.svg?v=white" type="image/svg+xml">
-<meta name="description" content="セルフホスト型ボイスチャット。匿名掲示板付き。完全無料。">
+<meta name="description" content="セルフホスト型ボイスチャット。完全無料。">
 <style>
 :root{
   --bg:#e8edf5; --panel:#fafcff; --ink:#16233f; --muted:#5b6b88;
@@ -106,7 +106,7 @@ footer{
 <header>
   <div class="logo">ZENDO<i>.</i></div>
   <nav class="mono">
-    <a href="#board">BOARD</a><a href="#structure">STRUCTURE</a><a href="#instance">INSTANCE</a>
+    <a href="#spec">VOICE</a><a href="#instance">SERVER</a>
   </nav>
 </header>
 
@@ -114,24 +114,24 @@ footer{
 <div class="hero">
   <div>
     <h1>ZENDO</h1>
-    <p class="lead"><b>セルフホスト型ボイスチャット</b>。<br>匿名掲示板付き。完全無料。</p>
+    <p class="lead"><b>セルフホスト型ボイスチャット</b>。<br>アカウントなし。完全無料。</p>
     <img class="dotlogo" src="assets/dot-logo.svg" alt="ドットで描かれたZendoのロゴ">
   </div>
   <div>
     <h2>仕様</h2>
     <dl class="spec">
-      <div><dt class="mono">INSTANCE</dt><dd>Windows／Linux</dd></div>
-      <div><dt class="mono">VOICE</dt><dd>最大 128 kbps</dd></div>
-      <div><dt class="mono">SHARE</dt><dd>最大 1440p60</dd></div>
-      <div><dt class="mono">BOARD</dt><dd>匿名掲示板</dd></div>
+      <div><dt class="mono">SERVER</dt><dd>セルフホスト</dd></div>
+      <div><dt class="mono">VOICE</dt><dd>SFU</dd></div>
+      <div><dt class="mono">SHARE</dt><dd>画面・画面音声</dd></div>
+      <div><dt class="mono">ACCOUNT</dt><dd>なし</dd></div>
       <div><dt class="mono">PRICE</dt><dd>完全無料</dd></div>
     </dl>
     <div class="cta" id="download">
       <a class="btn primary" href="https://github.com/daihonnou/Zendo/releases">ダウンロード</a>
-      <a class="btn ghost" href="#instance">インスタンスを立てる</a>
+      <a class="btn ghost" href="#instance">サーバーを立てる</a>
     </div>
     <div class="gauge">
-      <div class="cap mono"><span>VOICE</span><span>最大 128 kbps</span></div>
+      <div class="cap mono"><span>VOICE</span><span>SFU</span></div>
       <canvas id="gauge" width="1200" height="108" aria-hidden="true"></canvas>
     </div>
   </div>
@@ -143,63 +143,48 @@ footer{
     <p>通話・画面共有・テキスト・ファイル。</p>
   </div>
   <div class="rows">
-    <div><span class="k mono">VOICE</span><span class="v">最大 128 kbps</span><span class="d">既定 64</span></div>
-    <div><span class="k mono">SHARE</span><span class="v">最大 1440p60</span><span class="d">5〜60 fps</span></div>
+    <div><span class="k mono">VOICE</span><span class="v">SFU</span><span class="d">発言・ミュート・離席表示</span></div>
+    <div><span class="k mono">SHARE</span><span class="v">画面共有</span><span class="d">解像度・fps・kbps・画面音声</span></div>
     <div><span class="k mono">PROCESSING</span><span class="v">エコー／ノイズ抑制</span><span class="d">切替可</span></div>
-    <div><span class="k mono">TEXT</span><span class="v">テキスト</span><span class="d">画像・動画・音声</span></div>
-    <div><span class="k mono">FILES</span><span class="v">ファイル共有</span><span class="d">上限は変更可</span></div>
-    <div><span class="k mono">OVERLAY</span><span class="v">オーバーレイ</span><span class="d">名前・発言・テキスト</span></div>
+    <div><span class="k mono">TEXT</span><span class="v">テキスト</span><span class="d">常時表示</span></div>
+    <div><span class="k mono">FILES</span><span class="v">ファイル共有</span><span class="d">64MBまで</span></div>
+    <div><span class="k mono">CHANNEL</span><span class="v">説明・定員・パスワード</span><span class="d">一時チャンネル・発言制限</span></div>
+    <div><span class="k mono">VOLUME</span><span class="v">ユーザーごと</span><span class="d">0〜200%</span></div>
+    <div><span class="k mono">BOOKMARK</span><span class="v">接続先を保存</span><span class="d">専用ウィンドウ</span></div>
+    <div><span class="k mono">HOTKEY</span><span class="v">ミュート・離席・共有</span><span class="d">ゲーム中でも</span></div>
+    <div><span class="k mono">NOTIFY</span><span class="v">アナウンス音声</span><span class="d">参加・退出・メッセージ・音量</span></div>
+    <div><span class="k mono">OPTIONS</span><span class="v">一般・再生・録音</span><span class="d">ホットキー・通知・画面共有</span></div>
+    <div><span class="k mono">OVERLAY</span><span class="v">発言者表示</span><span class="d">クリック透過・不透明度</span></div>
+    <div><span class="k mono">RECONNECT</span><span class="v">自動再接続</span><span class="d">元のチャンネルへ復帰</span></div>
   </div>
   <div class="bars">
-    <div class="cap mono"><span>SHARE BITRATE</span><span>6,000 kbps</span></div>
+    <div class="cap mono"><span>SHARE</span><span>kbps指定可</span></div>
     <canvas id="bars" width="2400" height="128" aria-hidden="true"></canvas>
   </div>
 </section>
 
-<section id="board">
-  <div class="sec-head">
-    <div><p class="kicker mono">02 — BOARD</p><h2>掲示板</h2></div>
-    <p>タイトルごとにスレッド。投稿はインスタンス間で共有。</p>
-  </div>
-  <div class="rows">
-    <div><span class="k mono">TITLE</span><span class="v">Deadlock</span><span class="d">スレッド</span></div>
-    <div><span class="k mono">NAME</span><span class="v">既定で匿名</span><span class="d">表示名は変更可</span></div>
-    <div><span class="k mono">ACCOUNT</span><span class="v">パスキー必須</span><span class="d">スマホで登録</span></div>
-    <div><span class="k mono">SHARED</span><span class="v">インスタンス間で共有</span><span class="d">署名・証明書を確認</span></div>
-  </div>
-</section>
-
-<section id="structure">
-  <div class="sec-head">
-    <div><p class="kicker mono">03 — STRUCTURE</p><h2>仕組み</h2></div>
-    <p>インスタンスが通話・ファイル・掲示板・アカウント・DMを担う。掲示板は共有。</p>
-  </div>
-  <div class="diagram">
-    <img src="assets/structure.svg" alt="GUIのWindows PCクライアントと、同等機能を持つコンソールのAIクライアントが各インスタンスへ接続し、各インスタンスが通話・ファイル共有・掲示板・アカウント・DMを担い、掲示板の投稿が共有され、証明機関がパスキー登録と証明書発行を行う図">
-  </div>
-</section>
 
 <section id="instance">
   <div class="sec-head">
-    <div><p class="kicker mono">04 — INSTANCE</p><h2>インスタンスを立てる</h2></div>
-    <p>単一バイナリ。Windows／Linux。</p>
+    <div><p class="kicker mono">02 — SERVER</p><h2>サーバーを立てる</h2></div>
+    <p>サーバーを起動して、名前で接続。</p>
   </div>
   <div class="steps">
-    <div><span class="n mono">STEP 01</span><h3>起動する</h3><p>ダウンロードして起動。設定コードを控える。</p></div>
-    <div><span class="n mono">STEP 02</span><h3>管理者になる</h3><p>接続し、設定コードで管理者登録。</p></div>
-    <div><span class="n mono">STEP 03</span><h3>招待する</h3><p>招待リンクを渡す。外部接続はポート転送。</p></div>
+    <div><span class="n mono">STEP 01</span><h3>起動する</h3><p>サーバーを起動。初回トークンを控える。</p></div>
+    <div><span class="n mono">STEP 02</span><h3>管理者になる</h3><p>接続し、トークンで管理者になる。</p></div>
+    <div><span class="n mono">STEP 03</span><h3>招待する</h3><p>接続先を渡す。外部接続はポート転送。</p></div>
   </div>
   <div class="rows" style="margin-top:36px">
-    <div><span class="k mono">PORT</span><span class="v">TCP 47610</span><span class="d">UDP 47611〜47710</span></div>
-    <div><span class="k mono">CAPACITY</span><span class="v">既定 10人</span><span class="d">無制限</span></div>
-    <div><span class="k mono">UPDATE</span><span class="v">自動アップデート</span><span class="d"></span></div>
+    <div><span class="k mono">PORT</span><span class="v">TCP 47612</span><span class="d">UDP 47613〜47712</span></div>
+    <div><span class="k mono">CAPACITY</span><span class="v">チャンネルごとに設定</span><span class="d">既定10人</span></div>
+    <div><span class="k mono">ADMIN</span><span class="v">初回トークン</span><span class="d">移動・キック・BAN</span></div>
   </div>
 </section>
 </main>
 
 <footer>
   <span class="mono">ZENDO — zendo.server-on.net</span>
-  <span><a href="https://zendo.server-on.net:18443/passkey">パスキー</a>　Copyright © Zendo. All rights reserved.</span>
+  <span>Copyright © Zendo. All rights reserved.</span>
 </footer>
 
 </div>
