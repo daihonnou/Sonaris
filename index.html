@@ -97,7 +97,7 @@ figure img{
     </div>
   </div>
   <figure>
-    <img src="assets/client.png" alt="Zendo">
+    <img id="client-img" src="assets/client-ja.png" alt="Zendo">
   </figure>
 </main>
 
@@ -124,6 +124,7 @@ function applyLang(code){
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(v)el.textContent=v;});
   const m=document.getElementById("meta-desc");if(m&&t.meta)m.content=t.meta;
   const sel=document.getElementById("lang");if(sel)sel.value=code;
+  const img=document.getElementById("client-img");if(img)img.src=(code==="ja")?"assets/client-ja.png":"assets/client-en.png";
 }
 (function(){
   const sel=document.getElementById("lang");
