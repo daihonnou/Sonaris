@@ -13,90 +13,70 @@
   --line:#b9c6de; --dot:#c3cfe4;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{height:100%}
 body{
-  margin:0; color:var(--ink); background:var(--bg);
+  margin:0; color:var(--ink); background:var(--bg); overflow:hidden;
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
   background-image:radial-gradient(var(--dot) 1px, transparent 1.4px);
   background-size:26px 26px;
 }
-a{color:inherit}
 .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; letter-spacing:.08em}
-.wrap{max-width:1240px; margin:0 auto; padding:0 clamp(20px,5vw,64px)}
+.wrap{
+  height:100dvh; max-width:1320px; margin:0 auto;
+  padding:0 clamp(20px,5vw,64px);
+  display:flex; flex-direction:column;
+}
 header{
-  display:flex; justify-content:space-between; align-items:baseline; gap:24px;
-  padding:26px 0 18px; border-bottom:2px dotted var(--line);
+  flex:none; display:flex; justify-content:space-between; align-items:center; gap:24px;
+  padding:22px 0 16px; border-bottom:2px dotted var(--line);
 }
 .logo{font-size:22px; font-weight:800; letter-spacing:.14em}
 .logo i{font-style:normal; color:var(--blue)}
-header nav{display:flex; gap:28px; font-size:13px; color:var(--muted)}
-header nav a{text-decoration:none}
-header nav a:hover{color:var(--blue-dark)}
-.hero{
-  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
-  gap:clamp(28px,6vw,88px); padding:clamp(36px,6vw,76px) 0 56px;
+#lang{
+  font:inherit; font-size:13px; color:var(--muted); background:transparent;
+  border:1px dotted var(--line); border-radius:999px; padding:4px 10px;
+  max-width:46vw;
 }
-h1{
-  margin:0; font-size:clamp(76px,13vw,176px); line-height:.92;
-  letter-spacing:.01em; font-weight:900;
+main{
+  flex:1; min-height:0;
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:center; gap:clamp(28px,6vw,88px);
+  padding:clamp(16px,4vh,48px) 0;
 }
-.lead{margin:26px 0 0; font-size:clamp(17px,2vw,21px); line-height:1.9; max-width:26em}
-.lead b{color:var(--blue-dark)}
-.dotlogo{display:block; width:min(420px,88%); height:auto; margin-top:34px}
-.kicker{color:var(--violet); font-size:14px; margin:14px 0 10px}
-h2{margin:0 0 30px; font-size:clamp(30px,4vw,44px); line-height:1.25}
-.spec{border-top:2px dotted var(--line)}
-.spec div{
-  display:flex; justify-content:space-between; align-items:baseline; gap:32px;
-  padding:17px 2px 14px; border-bottom:2px dotted var(--line);
+.lead{
+  margin:0; font-size:clamp(28px,3.6vw,44px); line-height:1.45;
+  font-weight:800; color:var(--blue-dark); max-width:12em; text-wrap:balance;
 }
-.spec dt{color:var(--muted); font-size:13px}
-.spec dd{margin:0; font-size:19px; font-weight:700; text-align:right}
-.cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px}
+.cta{margin-top:clamp(24px,5vh,44px)}
 .btn{
-  display:inline-block; padding:15px 34px; border-radius:999px; text-decoration:none;
-  font-weight:700; font-size:16px; border:2px dotted var(--blue);
+  display:inline-block; padding:15px 34px; border-radius:999px;
+  font-weight:700; font-size:16px;
 }
 .btn.primary{background:var(--blue); border:2px solid var(--blue); color:#fff}
-.btn.primary:hover{background:var(--blue-dark)}
-.btn.ghost{color:var(--blue-dark); background:transparent}
 .btn[aria-disabled="true"]{opacity:.55; pointer-events:none}
-.note{margin-top:14px; color:var(--muted); font-size:13px; line-height:1.8}
-.gauge{margin-top:44px}
-.gauge .cap{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:10px}
-.gauge canvas{display:block; width:100%; height:54px}
-section{padding:64px 0; border-top:2px dotted var(--line)}
-.sec-head{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); margin-bottom:12px}
-.sec-head p{margin:8px 0 0; line-height:2; color:#2c3a57; max-width:30em}
-.rows{border-top:2px dotted var(--line)}
-.rows div{
-  display:grid; grid-template-columns:180px 1fr auto; gap:28px; align-items:baseline;
-  padding:20px 2px 17px; border-bottom:2px dotted var(--line);
-}
-.rows .k{color:var(--muted); font-size:13px}
-.rows .v{font-size:18px; font-weight:700}
-.rows .d{color:var(--muted); font-size:14px; text-align:right}
-.bars{margin-top:40px}
-.bars .cap{display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:10px}
-.bars canvas{display:block; width:100%; height:64px}
-.diagram{overflow-x:auto; padding:18px 0 8px}
-.diagram img{display:block; width:100%; min-width:820px; height:auto}
-.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:2px dotted var(--line)}
-.steps div{padding:26px 28px 8px 2px; border-bottom:2px dotted var(--line)}
-.steps .n{color:var(--violet); font-size:13px}
-.steps h3{margin:12px 0 10px; font-size:20px}
-.steps p{margin:0 0 18px; line-height:1.95; color:#2c3a57; font-size:15px}
-footer{
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
-  padding:30px 0 46px; border-top:2px dotted var(--line);
-  color:var(--muted); font-size:13px;
+figure{margin:0; min-height:0; display:flex; align-items:center; justify-content:center}
+figure img{
+  display:block; width:100%; height:auto;
+  max-height:calc(100dvh - 150px); object-fit:contain;
+  border-radius:20px;
+  filter:drop-shadow(0 18px 34px rgba(22,35,63,.14));
 }
 @media (max-width:820px){
-  .hero,.sec-head{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .rows div{grid-template-columns:110px 1fr}
-  .rows .d{grid-column:2; text-align:left}
-  header nav{display:none}
+  main{
+    grid-template-columns:1fr; grid-template-rows:auto auto;
+    align-items:start; align-content:center; gap:clamp(18px,4vh,32px);
+    padding:clamp(18px,4vh,36px) 0 clamp(16px,3vh,28px);
+  }
+  .lead{font-size:clamp(26px,8vw,36px); max-width:none}
+  .cta{margin-top:20px}
+  figure{height:auto; order:-1}
+  figure img{max-height:52dvh}
+}
+@media (max-height:520px){
+  header{padding:12px 0 10px}
+  .lead{font-size:clamp(22px,4vw,32px)}
+  .cta{margin-top:16px}
+  .btn{padding:10px 26px}
 }
 </style>
 </head>
@@ -105,163 +85,25 @@ footer{
 
 <header>
   <div class="logo">ZENDO<i>.</i></div>
-  <nav class="mono">
-    <a href="#spec">VOICE</a><a href="#instance">SERVER</a><select id="lang" aria-label="Language" style="font:inherit;color:var(--muted);background:transparent;border:1px dotted var(--line);border-radius:999px;padding:2px 8px"></select>
-  </nav>
+  <select id="lang" aria-label="Language"></select>
 </header>
 
 <main>
-<div class="hero">
   <div>
-    <h1>ZENDO</h1>
-    <p class="lead"><b data-i18n="lead1">セルフホスト型ボイスチャット</b><br><span data-i18n="lead2">アカウントなし。完全無料。</span></p>
-    <img class="dotlogo" src="assets/dot-logo.svg" alt="ドットで描かれたZendoのロゴ" data-i18n-alt="alt">
-  </div>
-  <div>
-    <h2 data-i18n="spec">仕様</h2>
-    <dl class="spec">
-      <div><dt class="mono">SERVER</dt><dd data-i18n="selfhost">セルフホスト</dd></div>
-      <div><dt class="mono">VOICE</dt><dd>SFU</dd></div>
-      <div><dt class="mono">SHARE</dt><dd data-i18n="share">画面・画面音声</dd></div>
-      <div><dt class="mono">ACCOUNT</dt><dd data-i18n="none">なし</dd></div>
-      <div><dt class="mono">PRICE</dt><dd data-i18n="free">完全無料</dd></div>
-    </dl>
+    <p class="lead" data-i18n="lead1">セルフホスト型ボイスチャット</p>
     <div class="cta" id="download">
       <span class="btn primary" aria-disabled="true" data-i18n="coming">準備中</span>
-      <a class="btn ghost" href="#instance" data-i18n="setup">サーバーを立てる</a>
-    </div>
-    <div class="gauge">
-      <div class="cap mono"><span>VOICE</span><span>SFU</span></div>
-      <canvas id="gauge" width="1200" height="108" aria-hidden="true"></canvas>
     </div>
   </div>
-</div>
-
-<section id="spec">
-  <div class="sec-head">
-    <div><p class="kicker mono">01 — VOICE / SHARE</p><h2 data-i18n="voice_share">声と画面</h2></div>
-    <p data-i18n="voice_share_d">通話・画面共有・テキスト・ファイル。</p>
-  </div>
-  <div class="rows">
-    <div><span class="k mono">VOICE</span><span class="v">SFU</span><span class="d" data-i18n="voice_d">発言・ミュート・離席表示</span></div>
-    <div><span class="k mono">SHARE</span><span class="v" data-i18n="share_v">画面共有</span><span class="d" data-i18n="share_d">解像度・fps・kbps・画面音声</span></div>
-    <div><span class="k mono">PROCESSING</span><span class="v" data-i18n="proc_v">エコー／ノイズ抑制</span><span class="d" data-i18n="proc_d">切替可</span></div>
-    <div><span class="k mono">TEXT</span><span class="v" data-i18n="text_v">テキスト</span><span class="d" data-i18n="text_d">常時表示</span></div>
-    <div><span class="k mono">FILES</span><span class="v" data-i18n="files_v">ファイル共有</span><span class="d" data-i18n="files_d">64MBまで</span></div>
-    <div><span class="k mono">CHANNEL</span><span class="v" data-i18n="chan_v">説明・定員・パスワード</span><span class="d" data-i18n="chan_d">一時チャンネル・発言制限</span></div>
-    <div><span class="k mono">VOLUME</span><span class="v" data-i18n="vol_v">ユーザーごと</span><span class="d">0〜200%</span></div>
-    <div><span class="k mono">BOOKMARK</span><span class="v" data-i18n="bookmark_v">接続先を保存</span><span class="d" data-i18n="bookmark_d">専用ウィンドウ</span></div>
-    <div><span class="k mono">HOTKEY</span><span class="v" data-i18n="hotkey_v">ミュート・離席・共有</span><span class="d" data-i18n="hotkey_d">ゲーム中でも</span></div>
-    <div><span class="k mono">OPTIONS</span><span class="v" data-i18n="options_v">一般・再生・録音</span><span class="d" data-i18n="options_d">ホットキー・画面共有</span></div>
-    <div><span class="k mono">RECONNECT</span><span class="v" data-i18n="reconnect_v">自動再接続</span><span class="d" data-i18n="reconnect_d">元のチャンネルへ復帰</span></div>
-  </div>
-  <div class="bars">
-    <div class="cap mono"><span>SHARE</span><span data-i18n="kbps_d">kbps指定可</span></div>
-    <canvas id="bars" width="2400" height="128" aria-hidden="true"></canvas>
-  </div>
-</section>
-
-
-<section id="instance">
-  <div class="sec-head">
-    <div><p class="kicker mono">02 — SERVER</p><h2 data-i18n="setup">サーバーを立てる</h2></div>
-    <p data-i18n="setup_d">サーバーを起動して、名前で接続。</p>
-  </div>
-  <div class="steps">
-    <div><span class="n mono">STEP 01</span><h3 data-i18n="s1">起動する</h3><p data-i18n="s1d">サーバーを起動。初回トークンを控える。</p></div>
-    <div><span class="n mono">STEP 02</span><h3 data-i18n="s2">管理者になる</h3><p data-i18n="s2d">接続し、トークンで管理者になる。</p></div>
-    <div><span class="n mono">STEP 03</span><h3 data-i18n="s3">招待する</h3><p data-i18n="s3d">接続先を渡す。外部接続はポート転送。</p></div>
-  </div>
-  <div class="rows" style="margin-top:36px">
-    <div><span class="k mono">PORT</span><span class="v">TCP 47612</span><span class="d">UDP 47613〜47712</span></div>
-    <div><span class="k mono">CAPACITY</span><span class="v" data-i18n="cap_v">チャンネルごとに設定</span><span class="d" data-i18n="cap_d">既定10人</span></div>
-    <div><span class="k mono">ADMIN</span><span class="v" data-i18n="admin_v">初回トークン</span><span class="d" data-i18n="admin_d">移動・キック・BAN</span></div>
-  </div>
-</section>
+  <figure>
+    <img src="assets/client-placeholder.svg" alt="Zendo">
+  </figure>
 </main>
 
-<footer>
-  <span class="mono">ZENDO — zendo.server-on.net</span>
-  <span>Copyright © Zendo. All rights reserved.</span>
-</footer>
-
 </div>
 <script>
-// ドットの密度が変わるゲージ
-(function(){
-  const c = document.getElementById('gauge'), x = c.getContext('2d');
-  const rows = 3, cols = 46;
-  for (let r = 0; r < rows; r++) {
-    for (let i = 0; i < cols; i++) {
-      const t = i / (cols - 1);
-      const rad = 1.5 + t * t * 9;
-      x.beginPath();
-      x.fillStyle = t > 0.72 ? '#7c5cff' : '#2d6eff';
-      x.arc(14 + i * ((c.width - 28) / (cols - 1)), 18 + r * 36, rad, 0, Math.PI * 2);
-      x.fill();
-    }
-  }
-})();
-// 棒が並び、端がドットに崩れる
-(function(){
-  const c = document.getElementById('bars'), x = c.getContext('2d');
-  const n = 72, w = c.width / n;
-  let seed = 47610;
-  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    if (t < 0.78) {
-      x.fillStyle = '#2d6eff';
-      x.fillRect(i * w + 3, 8, w - 7, c.height - 16);
-    } else {
-      // 崩れる部分はドットの密度で表す
-      const density = 1 - (t - 0.78) / 0.22;
-      for (let gy = 12; gy < c.height - 8; gy += 15) {
-        for (let gx = i * w + 6; gx < (i + 1) * w - 4; gx += 15) {
-          if (rnd() > density) continue;
-          x.beginPath();
-          x.fillStyle = rnd() < 0.25 ? '#7c5cff' : '#2d6eff';
-          x.arc(gx, gy, 4.5, 0, Math.PI * 2);
-          x.fill();
-        }
-      }
-    }
-  }
-})();
-</script>
-<script>
-const I18N={
-ja:{meta:"セルフホスト型ボイスチャット。完全無料。",lead1:"セルフホスト型ボイスチャット",lead2:"アカウントなし。完全無料。",alt:"ドットで描かれたZendoのロゴ",spec:"仕様",selfhost:"セルフホスト",share:"画面・画面音声",none:"なし",free:"完全無料",coming:"準備中",setup:"サーバーを立てる",voice_share:"声と画面",voice_share_d:"通話・画面共有・テキスト・ファイル。",voice_d:"発言・ミュート・離席表示",share_v:"画面共有",share_d:"解像度・fps・kbps・画面音声",proc_v:"エコー／ノイズ抑制",proc_d:"切替可",text_v:"テキスト",text_d:"常時表示",files_v:"ファイル共有",files_d:"64MBまで",chan_v:"説明・定員・パスワード",chan_d:"一時チャンネル・発言制限",vol_v:"ユーザーごと",bookmark_v:"接続先を保存",bookmark_d:"専用ウィンドウ",hotkey_v:"ミュート・離席・共有",hotkey_d:"ゲーム中でも",options_v:"一般・再生・録音",options_d:"ホットキー・画面共有",reconnect_v:"自動再接続",reconnect_d:"元のチャンネルへ復帰",kbps_d:"kbps指定可",setup_d:"サーバーを起動して、名前で接続。",s1:"起動する",s1d:"サーバーを起動。初回トークンを控える。",s2:"管理者になる",s2d:"接続し、トークンで管理者になる。",s3:"招待する",s3d:"接続先を渡す。外部接続はポート転送。",cap_v:"チャンネルごとに設定",cap_d:"既定10人",admin_v:"初回トークン",admin_d:"移動・キック・BAN"},
-en:{meta:"Self-hosted voice chat. Completely free.",lead1:"Self-hosted voice chat",lead2:"No account. Completely free.",alt:"Zendo logo drawn with dots",spec:"Specifications",selfhost:"Self-hosted",share:"Screen / screen audio",none:"None",free:"Completely free",coming:"Coming soon",setup:"Set up a server",voice_share:"Voice and screen",voice_share_d:"Calls, screen sharing, text, files.",voice_d:"Speaking, mute, away status",share_v:"Screen sharing",share_d:"Resolution, fps, kbps, screen audio",proc_v:"Echo / noise suppression",proc_d:"Switchable",text_v:"Text",text_d:"Always visible",files_v:"File sharing",files_d:"Up to 64MB",chan_v:"Description, capacity, password",chan_d:"Temporary channels, talk restriction",vol_v:"Per user",bookmark_v:"Save connections",bookmark_d:"Dedicated window",hotkey_v:"Mute, away, share",hotkey_d:"Even in game",options_v:"General, playback, recording",options_d:"Hotkeys, screen sharing",reconnect_v:"Auto reconnect",reconnect_d:"Returns to the same channel",kbps_d:"kbps configurable",setup_d:"Start the server, connect by name.",s1:"Start",s1d:"Start the server. Note the first token.",s2:"Become admin",s2d:"Connect and become admin with the token.",s3:"Invite",s3d:"Share the connection. External access via port forwarding.",cap_v:"Set per channel",cap_d:"10 people by default",admin_v:"First token",admin_d:"Move, kick, BAN"},
-da:{meta:"Selvhostet stemmechat. Helt gratis.",lead1:"Selvhostet stemmechat",lead2:"Ingen konto. Helt gratis.",alt:"Zendo-logo tegnet med prikker",spec:"Specifikationer",selfhost:"Selvhosting",share:"Skærm · skærmlyd",none:"Ingen",free:"Helt gratis",coming:"Kommer snart",setup:"Opsæt en server",voice_share:"Stemme og skærm",voice_share_d:"Opkald, skærmdeling, tekst, filer.",voice_d:"Tal · mute · fravær",share_v:"Skærmdeling",share_d:"Opløsning · fps · kbps · skærmlyd",proc_v:"Ekko- / støjreduktion",proc_d:"Kan slås til/fra",text_v:"Tekst",text_d:"Altid synlig",files_v:"Fildeling",files_d:"Op til 64MB",chan_v:"Beskrivelse · kapacitet · adgangskode",chan_d:"Midlertidige kanaler · talerestriktioner",vol_v:"Pr. bruger",bookmark_v:"Gem forbindelser",bookmark_d:"Særskilt vindue",hotkey_v:"Mute · fravær · deling",hotkey_d:"Også i spil",options_v:"Generelt · afspilning · optagelse",options_d:"Genveje · skærmdeling",reconnect_v:"Automatisk genforbindelse",reconnect_d:"Tilbage til samme kanal",kbps_d:"kbps kan angives",setup_d:"Start serveren, forbind med navn.",s1:"Start",s1d:"Start serveren. Notér det første token.",s2:"Bliv administrator",s2d:"Forbind, og bliv administrator med tokenet.",s3:"Inviter",s3d:"Del forbindelsen. Ekstern adgang kræver portvideresendelse.",cap_v:"Indstilles pr. kanal",cap_d:"Standard 10 personer",admin_v:"Første token",admin_d:"Flyt · kick · BAN"},
-de:{meta:"Selbst gehosteter Voice-Chat. Komplett kostenlos.",lead1:"Selbst gehosteter Voice-Chat",lead2:"Kein Konto. Komplett kostenlos.",alt:"Zendo-Logo aus Punkten",spec:"Spezifikationen",selfhost:"Self-Hosting",share:"Bildschirm · Bildschirmton",none:"Keine",free:"Komplett kostenlos",coming:"In Vorbereitung",setup:"Server einrichten",voice_share:"Stimme und Bildschirm",voice_share_d:"Anrufe, Bildschirmfreigabe, Text, Dateien.",voice_d:"Sprechen · Stumm · Abwesend",share_v:"Bildschirmfreigabe",share_d:"Auflösung · fps · kbps · Bildschirmton",proc_v:"Echo- / Rauschunterdrückung",proc_d:"Umschaltbar",text_v:"Text",text_d:"Immer sichtbar",files_v:"Dateifreigabe",files_d:"Bis zu 64MB",chan_v:"Beschreibung · Limit · Passwort",chan_d:"Temporäre Kanäle · Sprechbeschränkung",vol_v:"Pro Nutzer",bookmark_v:"Verbindungen speichern",bookmark_d:"Eigenes Fenster",hotkey_v:"Stumm · Abwesend · Teilen",hotkey_d:"Auch im Spiel",options_v:"Allgemein · Wiedergabe · Aufnahme",options_d:"Hotkeys · Bildschirmfreigabe",reconnect_v:"Automatische Wiederverbindung",reconnect_d:"Zurück in denselben Kanal",kbps_d:"kbps einstellbar",setup_d:"Server starten, per Name verbinden.",s1:"Starten",s1d:"Server starten. Erstes Token notieren.",s2:"Admin werden",s2d:"Verbinden und mit Token Admin werden.",s3:"Einladen",s3d:"Verbindungsziel weitergeben. Extern per Portweiterleitung.",cap_v:"Pro Kanal einstellbar",cap_d:"Standard: 10 Personen",admin_v:"Erstes Token",admin_d:"Verschieben · Kick · BAN"},
-es:{meta:"Chat de voz autoalojado. Totalmente gratis.",lead1:"Chat de voz autoalojado",lead2:"Sin cuenta. Totalmente gratis.",alt:"Logotipo de Zendo dibujado con puntos",spec:"Especificaciones",selfhost:"Autoalojamiento",share:"Pantalla · audio de pantalla",none:"Ninguna",free:"Totalmente gratis",coming:"Próximamente",setup:"Montar un servidor",voice_share:"Voz y pantalla",voice_share_d:"Llamadas, pantalla compartida, texto, archivos.",voice_d:"Hablar · silencio · ausente",share_v:"Pantalla compartida",share_d:"Resolución · fps · kbps · audio de pantalla",proc_v:"Supresión de eco / ruido",proc_d:"Activable/desactivable",text_v:"Texto",text_d:"Siempre visible",files_v:"Compartir archivos",files_d:"Hasta 64MB",chan_v:"Descripción · capacidad · contraseña",chan_d:"Canales temporales · restricción de voz",vol_v:"Por usuario",bookmark_v:"Guardar conexiones",bookmark_d:"Ventana dedicada",hotkey_v:"Silencio · ausente · compartir",hotkey_d:"También en el juego",options_v:"General · reproducción · grabación",options_d:"Teclas rápidas · pantalla compartida",reconnect_v:"Reconexión automática",reconnect_d:"Vuelve al mismo canal",kbps_d:"kbps configurable",setup_d:"Inicia el servidor y conéctate por nombre.",s1:"Iniciar",s1d:"Inicia el servidor. Anota el token inicial.",s2:"Hazte administrador",s2d:"Conéctate y hazte administrador con el token.",s3:"Invitar",s3d:"Comparte la conexión. Acceso externo con redirección de puertos.",cap_v:"Configurable por canal",cap_d:"10 personas por defecto",admin_v:"Token inicial",admin_d:"Mover · expulsar · BAN"},
-fr:{meta:"Chat vocal auto-hébergé. Entièrement gratuit.",lead1:"Chat vocal auto-hébergé",lead2:"Sans compte. Entièrement gratuit.",alt:"Logo Zendo dessiné en points",spec:"Spécifications",selfhost:"Auto-hébergement",share:"Écran · audio de l'écran",none:"Aucun",free:"Entièrement gratuit",coming:"Bientôt",setup:"Créer un serveur",voice_share:"Voix et écran",voice_share_d:"Appels, partage d'écran, texte, fichiers.",voice_d:"Parole · muet · absent",share_v:"Partage d'écran",share_d:"Résolution · fps · kbps · audio de l'écran",proc_v:"Suppression d'écho / de bruit",proc_d:"Activable/désactivable",text_v:"Texte",text_d:"Toujours visible",files_v:"Partage de fichiers",files_d:"Jusqu'à 64MB",chan_v:"Description · capacité · mot de passe",chan_d:"Canaux temporaires · restriction de parole",vol_v:"Par utilisateur",bookmark_v:"Enregistrer les connexions",bookmark_d:"Fenêtre dédiée",hotkey_v:"Muet · absent · partage",hotkey_d:"Même en jeu",options_v:"Général · lecture · enregistrement",options_d:"Raccourcis · partage d'écran",reconnect_v:"Reconnexion automatique",reconnect_d:"Retour au même canal",kbps_d:"kbps réglable",setup_d:"Lancez le serveur, connectez-vous par nom.",s1:"Lancer",s1d:"Lancez le serveur. Notez le jeton initial.",s2:"Devenir administrateur",s2d:"Connectez-vous et devenez administrateur avec le jeton.",s3:"Inviter",s3d:"Partagez la connexion. Accès externe par redirection de port.",cap_v:"Réglable par canal",cap_d:"10 personnes par défaut",admin_v:"Jeton initial",admin_d:"Déplacer · expulser · BAN"},
-hr:{meta:"Samostalno hostani glasovni chat. Potpuno besplatno.",lead1:"Samostalno hostani glasovni chat",lead2:"Bez računa. Potpuno besplatno.",alt:"Zendo logotip nacrtan točkama",spec:"Specifikacije",selfhost:"Samostalno hostanje",share:"Zaslon · zvuk zaslona",none:"Nema",free:"Potpuno besplatno",coming:"U pripremi",setup:"Postavi poslužitelj",voice_share:"Glas i zaslon",voice_share_d:"Pozivi, dijeljenje zaslona, tekst, datoteke.",voice_d:"Govor · isključen mikrofon · odsutan",share_v:"Dijeljenje zaslona",share_d:"Razlučivost · fps · kbps · zvuk zaslona",proc_v:"Uklanjanje jeke / šuma",proc_d:"Može se uključiti/isključiti",text_v:"Tekst",text_d:"Uvijek vidljivo",files_v:"Dijeljenje datoteka",files_d:"Do 64MB",chan_v:"Opis · kapacitet · lozinka",chan_d:"Privremeni kanali · ograničenje govora",vol_v:"Po korisniku",bookmark_v:"Spremi veze",bookmark_d:"Zaseban prozor",hotkey_v:"Isključi mikrofon · odsutan · dijeljenje",hotkey_d:"I u igri",options_v:"Općenito · reprodukcija · snimanje",options_d:"Prečaci · dijeljenje zaslona",reconnect_v:"Automatsko ponovno povezivanje",reconnect_d:"Povratak u isti kanal",kbps_d:"kbps se može postaviti",setup_d:"Pokreni poslužitelj, poveži se po nazivu.",s1:"Pokreni",s1d:"Pokreni poslužitelj. Zapiši početni token.",s2:"Postani administrator",s2d:"Poveži se i postani administrator s tokenom.",s3:"Pozovi",s3d:"Podijeli vezu. Vanjski pristup prosljeđivanjem porta.",cap_v:"Postavlja se po kanalu",cap_d:"Zadano 10 osoba",admin_v:"Početni token",admin_d:"Premjesti · izbaci · BAN"},
-it:{meta:"Chat vocale self-hosted. Completamente gratuita.",lead1:"Chat vocale self-hosted",lead2:"Nessun account. Completamente gratuita.",alt:"Logo Zendo disegnato con punti",spec:"Specifiche",selfhost:"Self-hosting",share:"Schermo · audio dello schermo",none:"Nessuno",free:"Completamente gratuita",coming:"In arrivo",setup:"Crea un server",voice_share:"Voce e schermo",voice_share_d:"Chiamate, condivisione schermo, testo, file.",voice_d:"Parla · muto · assente",share_v:"Condivisione schermo",share_d:"Risoluzione · fps · kbps · audio dello schermo",proc_v:"Soppressione eco / rumore",proc_d:"Attivabile/disattivabile",text_v:"Testo",text_d:"Sempre visibile",files_v:"Condivisione file",files_d:"Fino a 64MB",chan_v:"Descrizione · capacità · password",chan_d:"Canali temporanei · restrizione vocale",vol_v:"Per utente",bookmark_v:"Salva le connessioni",bookmark_d:"Finestra dedicata",hotkey_v:"Muto · assente · condivisione",hotkey_d:"Anche in gioco",options_v:"Generale · riproduzione · registrazione",options_d:"Scorciatoie · condivisione schermo",reconnect_v:"Riconnessione automatica",reconnect_d:"Ritorno allo stesso canale",kbps_d:"kbps impostabile",setup_d:"Avvia il server, connettiti per nome.",s1:"Avvia",s1d:"Avvia il server. Annota il token iniziale.",s2:"Diventa amministratore",s2d:"Connettiti e diventa amministratore con il token.",s3:"Invita",s3d:"Condividi la connessione. Accesso esterno con port forwarding.",cap_v:"Impostabile per canale",cap_d:"10 persone di default",admin_v:"Token iniziale",admin_d:"Sposta · espelli · BAN"},
-lt:{meta:"Savarankiškai talpinamas balso pokalbis. Visiškai nemokama.",lead1:"Savarankiškai talpinamas balso pokalbis",lead2:"Be paskyros. Visiškai nemokama.",alt:"Taškais nupieštas Zendo logotipas",spec:"Specifikacijos",selfhost:"Savarankiškas talpinimas",share:"Ekranas · ekrano garsas",none:"Nėra",free:"Visiškai nemokama",coming:"Ruošiama",setup:"Sukurti serverį",voice_share:"Balsas ir ekranas",voice_share_d:"Skambučiai, ekrano bendrinimas, tekstas, failai.",voice_d:"Kalbėjimas · nutildymas · nėra",share_v:"Ekrano bendrinimas",share_d:"Raiška · fps · kbps · ekrano garsas",proc_v:"Aido / triukšmo slopinimas",proc_d:"Galima įjungti/išjungti",text_v:"Tekstas",text_d:"Visada matoma",files_v:"Failų bendrinimas",files_d:"Iki 64MB",chan_v:"Aprašymas · talpa · slaptažodis",chan_d:"Laikini kanalai · kalbėjimo ribojimas",vol_v:"Kiekvienam vartotojui",bookmark_v:"Išsaugoti ryšius",bookmark_d:"Atskiras langas",hotkey_v:"Nutildyti · nėra · bendrinti",hotkey_d:"Taip pat žaidime",options_v:"Bendra · atkūrimas · įrašymas",options_d:"Spartieji klavišai · ekrano bendrinimas",reconnect_v:"Automatinis prisijungimas iš naujo",reconnect_d:"Grįžti į tą patį kanalą",kbps_d:"Galima nurodyti kbps",setup_d:"Paleiskite serverį, prisijunkite pagal pavadinimą.",s1:"Paleisti",s1d:"Paleiskite serverį. Užsirašykite pradinį raktą.",s2:"Tapti administratoriumi",s2d:"Prisijunkite ir tapkite administratoriumi su raktu.",s3:"Pakviesti",s3d:"Pasidalykite ryšiu. Išorinei prieigai – prievadų peradresavimas.",cap_v:"Nustatoma kiekvienam kanalui",cap_d:"Numatyta 10 žmonių",admin_v:"Pradinis raktas",admin_d:"Perkelti · išmesti · BAN"},
-hu:{meta:"Önállóan üzemeltetett hangcsevegés. Teljesen ingyenes.",lead1:"Önállóan üzemeltetett hangcsevegés",lead2:"Fiók nélkül. Teljesen ingyenes.",alt:"Pontokkal rajzolt Zendo-logó",spec:"Specifikáció",selfhost:"Önálló üzemeltetés",share:"Képernyő · képernyőhang",none:"Nincs",free:"Teljesen ingyenes",coming:"Hamarosan",setup:"Szerver létrehozása",voice_share:"Hang és képernyő",voice_share_d:"Hívás, képernyőmegosztás, szöveg, fájlok.",voice_d:"Beszéd · némítás · távollét",share_v:"Képernyőmegosztás",share_d:"Felbontás · fps · kbps · képernyőhang",proc_v:"Visszhang- / zajcsökkentés",proc_d:"Kapcsolható",text_v:"Szöveg",text_d:"Mindig látható",files_v:"Fájlmegosztás",files_d:"64MB-ig",chan_v:"Leírás · létszám · jelszó",chan_d:"Ideiglenes csatornák · beszédkorlátozás",vol_v:"Felhasználónként",bookmark_v:"Kapcsolatok mentése",bookmark_d:"Külön ablak",hotkey_v:"Némítás · távollét · megosztás",hotkey_d:"Játék közben is",options_v:"Általános · lejátszás · felvétel",options_d:"Gyorsbillentyűk · képernyőmegosztás",reconnect_v:"Automatikus újracsatlakozás",reconnect_d:"Visszatérés ugyanabba a csatornába",kbps_d:"kbps megadható",setup_d:"Indítsd el a szervert, csatlakozz név alapján.",s1:"Indítás",s1d:"Indítsd el a szervert. Jegyezd fel a kezdeti tokent.",s2:"Adminná válás",s2d:"Csatlakozz, és válj adminná a tokennel.",s3:"Meghívás",s3d:"Add át a kapcsolatot. Külső elérés porttovábbítással.",cap_v:"Csatornánként állítható",cap_d:"Alapértelmezett 10 fő",admin_v:"Kezdeti token",admin_d:"Áthelyezés · kirúgás · BAN"},
-nl:{meta:"Zelfgehoste voicechat. Volledig gratis.",lead1:"Zelfgehoste voicechat",lead2:"Geen account. Volledig gratis.",alt:"Zendo-logo getekend met stippen",spec:"Specificaties",selfhost:"Zelf hosten",share:"Scherm · schermgeluid",none:"Geen",free:"Volledig gratis",coming:"Binnenkort",setup:"Server opzetten",voice_share:"Stem en scherm",voice_share_d:"Gesprekken, scherm delen, tekst, bestanden.",voice_d:"Spreken · dempen · afwezig",share_v:"Scherm delen",share_d:"Resolutie · fps · kbps · schermgeluid",proc_v:"Echo- / ruisonderdrukking",proc_d:"Aan/uit te zetten",text_v:"Tekst",text_d:"Altijd zichtbaar",files_v:"Bestanden delen",files_d:"Tot 64MB",chan_v:"Beschrijving · capaciteit · wachtwoord",chan_d:"Tijdelijke kanalen · spreekbeperking",vol_v:"Per gebruiker",bookmark_v:"Verbindingen opslaan",bookmark_d:"Apart venster",hotkey_v:"Dempen · afwezig · delen",hotkey_d:"Ook in het spel",options_v:"Algemeen · afspelen · opnemen",options_d:"Sneltoetsen · scherm delen",reconnect_v:"Automatisch opnieuw verbinden",reconnect_d:"Terug naar hetzelfde kanaal",kbps_d:"kbps instelbaar",setup_d:"Start de server, verbind op naam.",s1:"Starten",s1d:"Start de server. Noteer het eerste token.",s2:"Beheerder worden",s2d:"Verbind en word beheerder met het token.",s3:"Uitnodigen",s3d:"Deel de verbinding. Externe toegang via port forwarding.",cap_v:"Per kanaal instelbaar",cap_d:"Standaard 10 personen",admin_v:"Eerste token",admin_d:"Verplaatsen · kick · BAN"},
-no:{meta:"Selvhostet stemmechat. Helt gratis.",lead1:"Selvhostet stemmechat",lead2:"Ingen konto. Helt gratis.",alt:"Zendo-logoen tegnet med prikker",spec:"Spesifikasjoner",selfhost:"Selvhosting",share:"Skjerm og skjermlyd",none:"Ingen",free:"Helt gratis",coming:"Kommer snart",setup:"Sett opp en server",voice_share:"Stemme og skjerm",voice_share_d:"Samtaler, skjermdeling, tekst og filer.",voice_d:"Tale, demping og fraværsvisning",share_v:"Skjermdeling",share_d:"Oppløsning, fps, kbps og skjermlyd",proc_v:"Ekko- og støydemping",proc_d:"Kan slås av og på",text_v:"Tekst",text_d:"Alltid synlig",files_v:"Fildeling",files_d:"Opptil 64 MB",chan_v:"Beskrivelse, kapasitet, passord",chan_d:"Midlertidige kanaler, talebegrensning",vol_v:"Per bruker",bookmark_v:"Lagre tilkoblinger",bookmark_d:"Eget vindu",hotkey_v:"Demping, fravær, deling",hotkey_d:"Også i spill",options_v:"Generelt, avspilling, opptak",options_d:"Hurtigtaster, skjermdeling",reconnect_v:"Automatisk gjenoppkobling",reconnect_d:"Tilbake til den opprinnelige kanalen",kbps_d:"kbps kan angis",setup_d:"Start serveren og koble til med navn.",s1:"Start",s1d:"Start serveren. Noter førstegangstokenet.",s2:"Bli administrator",s2d:"Koble til og bli administrator med tokenet.",s3:"Inviter",s3d:"Del tilkoblingsinformasjonen. Ekstern tilgang krever portvideresending.",cap_v:"Innstillinger per kanal",cap_d:"Standard 10 personer",admin_v:"Førstegangstoken",admin_d:"Flytt, kast ut, utesteng"},
-pl:{meta:"Czat głosowy hostowany samodzielnie. Całkowicie darmowy.",lead1:"Czat głosowy hostowany samodzielnie",lead2:"Bez konta. Całkowicie darmowy.",alt:"Logo Zendo narysowane kropkami",spec:"Specyfikacja",selfhost:"Samodzielne hostowanie",share:"Ekran i dźwięk ekranu",none:"Brak",free:"Całkowicie darmowy",coming:"W przygotowaniu",setup:"Uruchom serwer",voice_share:"Głos i ekran",voice_share_d:"Rozmowy, udostępnianie ekranu, tekst i pliki.",voice_d:"Mówienie, wyciszenie i status nieobecności",share_v:"Udostępnianie ekranu",share_d:"Rozdzielczość, fps, kbps i dźwięk ekranu",proc_v:"Redukcja echa i szumu",proc_d:"Możliwość przełączania",text_v:"Tekst",text_d:"Zawsze widoczny",files_v:"Udostępnianie plików",files_d:"Do 64 MB",chan_v:"Opis, limit osób, hasło",chan_d:"Kanały tymczasowe, ograniczenie mówienia",vol_v:"Dla każdego użytkownika",bookmark_v:"Zapisywanie połączeń",bookmark_d:"Osobne okno",hotkey_v:"Wyciszenie, nieobecność, udostępnianie",hotkey_d:"Także w grze",options_v:"Ogólne, odtwarzanie, nagrywanie",options_d:"Skróty klawiszowe, udostępnianie ekranu",reconnect_v:"Automatyczne ponowne łączenie",reconnect_d:"Powrót do pierwotnego kanału",kbps_d:"Można ustawić kbps",setup_d:"Uruchom serwer i połącz się po nazwie.",s1:"Uruchom",s1d:"Uruchom serwer. Zapisz token pierwszego uruchomienia.",s2:"Zostań administratorem",s2d:"Połącz się i zostań administratorem za pomocą tokena.",s3:"Zaproś",s3d:"Przekaż dane połączenia. Połączenia zewnętrzne wymagają przekierowania portów.",cap_v:"Ustawienia dla każdego kanału",cap_d:"Domyślnie 10 osób",admin_v:"Token pierwszego uruchomienia",admin_d:"Przenoszenie, wyrzucanie, banowanie"},
-pt:{meta:"Chat de voz auto-hospedado. Totalmente gratuito.",lead1:"Chat de voz auto-hospedado",lead2:"Sem conta. Totalmente gratuito.",alt:"Logotipo da Zendo desenhado com pontos",spec:"Especificações",selfhost:"Auto-hospedagem",share:"Tela e áudio da tela",none:"Nenhum",free:"Totalmente gratuito",coming:"Em breve",setup:"Configurar um servidor",voice_share:"Voz e tela",voice_share_d:"Chamadas, compartilhamento de tela, texto e arquivos.",voice_d:"Fala, mudo e indicação de ausência",share_v:"Compartilhamento de tela",share_d:"Resolução, fps, kbps e áudio da tela",proc_v:"Supressão de eco e ruído",proc_d:"Alternável",text_v:"Texto",text_d:"Sempre visível",files_v:"Compartilhamento de arquivos",files_d:"Até 64 MB",chan_v:"Descrição, capacidade, senha",chan_d:"Canais temporários, restrição de fala",vol_v:"Por usuário",bookmark_v:"Salvar conexões",bookmark_d:"Janela dedicada",hotkey_v:"Mudo, ausência, compartilhamento",hotkey_d:"Mesmo durante o jogo",options_v:"Geral, reprodução, gravação",options_d:"Teclas de atalho, compartilhamento de tela",reconnect_v:"Reconexão automática",reconnect_d:"Retorna ao canal original",kbps_d:"kbps configurável",setup_d:"Inicie o servidor e conecte-se pelo nome.",s1:"Iniciar",s1d:"Inicie o servidor. Anote o token inicial.",s2:"Tornar-se administrador",s2d:"Conecte-se e torne-se administrador com o token.",s3:"Convidar",s3d:"Compartilhe o destino da conexão. Conexões externas exigem redirecionamento de porta.",cap_v:"Configuração por canal",cap_d:"Padrão de 10 pessoas",admin_v:"Token inicial",admin_d:"Mover, expulsar, banir"},
-ro:{meta:"Chat vocal auto-găzduit. Complet gratuit.",lead1:"Chat vocal auto-găzduit",lead2:"Fără cont. Complet gratuit.",alt:"Logoul Zendo desenat cu puncte",spec:"Specificații",selfhost:"Auto-găzduire",share:"Ecran și sunet de ecran",none:"Niciunul",free:"Complet gratuit",coming:"În pregătire",setup:"Configurează un server",voice_share:"Voce și ecran",voice_share_d:"Apeluri, partajare de ecran, text și fișiere.",voice_d:"Vorbire, dezactivare microfon și afișare absență",share_v:"Partajare de ecran",share_d:"Rezoluție, fps, kbps și sunet de ecran",proc_v:"Suprimare ecou și zgomot",proc_d:"Comutabil",text_v:"Text",text_d:"Mereu vizibil",files_v:"Partajare de fișiere",files_d:"Până la 64 MB",chan_v:"Descriere, capacitate, parolă",chan_d:"Canale temporare, restricție de vorbire",vol_v:"Per utilizator",bookmark_v:"Salvare conexiuni",bookmark_d:"Fereastră dedicată",hotkey_v:"Dezactivare microfon, absență, partajare",hotkey_d:"Chiar și în joc",options_v:"General, redare, înregistrare",options_d:"Taste rapide, partajare de ecran",reconnect_v:"Reconectare automată",reconnect_d:"Revenire la canalul inițial",kbps_d:"kbps configurabil",setup_d:"Pornește serverul și conectează-te după nume.",s1:"Pornire",s1d:"Pornește serverul. Notează tokenul inițial.",s2:"Devino administrator",s2d:"Conectează-te și devino administrator cu tokenul.",s3:"Invită",s3d:"Transmite destinația conexiunii. Conexiunile externe necesită redirecționare de porturi.",cap_v:"Setări per canal",cap_d:"Implicit 10 persoane",admin_v:"Token inițial",admin_d:"Mutare, eliminare, interzicere"},
-fi:{meta:"Itse isännöity äänikeskustelu. Täysin ilmainen.",lead1:"Itse isännöity äänikeskustelu",lead2:"Ei tiliä. Täysin ilmainen.",alt:"Pisteillä piirretty Zendo-logo",spec:"Tekniset tiedot",selfhost:"Itseisännöinti",share:"Näyttö ja näyttöääni",none:"Ei mitään",free:"Täysin ilmainen",coming:"Tulossa pian",setup:"Pystytä palvelin",voice_share:"Ääni ja näyttö",voice_share_d:"Puhelut, näytön jako, teksti ja tiedostot.",voice_d:"Puhe, mykistys ja poissaolonäyttö",share_v:"Näytön jako",share_d:"Tarkkuus, fps, kbps ja näyttöääni",proc_v:"Kaiku- ja kohinanvaimennus",proc_d:"Vaihdettavissa",text_v:"Teksti",text_d:"Aina näkyvissä",files_v:"Tiedostojen jako",files_d:"Enintään 64 MB",chan_v:"Kuvaus, kapasiteetti, salasana",chan_d:"Tilapäiset kanavat, puherajoitus",vol_v:"Käyttäjäkohtainen",bookmark_v:"Tallenna yhteydet",bookmark_d:"Oma ikkuna",hotkey_v:"Mykistys, poissaolo, jako",hotkey_d:"Myös pelissä",options_v:"Yleiset, toisto, tallennus",options_d:"Pikanäppäimet, näytön jako",reconnect_v:"Automaattinen uudelleenyhdistäminen",reconnect_d:"Paluu alkuperäiselle kanavalle",kbps_d:"kbps asetettavissa",setup_d:"Käynnistä palvelin ja yhdistä nimellä.",s1:"Käynnistä",s1d:"Käynnistä palvelin. Merkitse muistiin ensimmäinen tunniste.",s2:"Ryhdy ylläpitäjäksi",s2d:"Yhdistä ja ryhdy ylläpitäjäksi tunnisteella.",s3:"Kutsu",s3d:"Anna yhteystiedot. Ulkoiset yhteydet vaativat portinohjauksen.",cap_v:"Asetukset kanavakohtaisesti",cap_d:"Oletuksena 10 henkilöä",admin_v:"Ensimmäinen tunniste",admin_d:"Siirrä, potkaise, estä"},
-sv:{meta:"Självhostad röstchatt. Helt gratis.",lead1:"Självhostad röstchatt",lead2:"Inget konto. Helt gratis.",alt:"Zendo-logotypen ritad med prickar",spec:"Specifikationer",selfhost:"Självhosting",share:"Skärm och skärmljud",none:"Inget",free:"Helt gratis",coming:"Kommer snart",setup:"Sätt upp en server",voice_share:"Röst och skärm",voice_share_d:"Samtal, skärmdelning, text och filer.",voice_d:"Tal, tyst läge och frånvarovisning",share_v:"Skärmdelning",share_d:"Upplösning, fps, kbps och skärmljud",proc_v:"Eko- och brusreducering",proc_d:"Kan växlas",text_v:"Text",text_d:"Alltid synlig",files_v:"Fildelning",files_d:"Upp till 64 MB",chan_v:"Beskrivning, kapacitet, lösenord",chan_d:"Tillfälliga kanaler, talbegränsning",vol_v:"Per användare",bookmark_v:"Spara anslutningar",bookmark_d:"Eget fönster",hotkey_v:"Tyst läge, frånvaro, delning",hotkey_d:"Även i spel",options_v:"Allmänt, uppspelning, inspelning",options_d:"Snabbtangenter, skärmdelning",reconnect_v:"Automatisk återanslutning",reconnect_d:"Återgång till den ursprungliga kanalen",kbps_d:"kbps kan anges",setup_d:"Starta servern och anslut med namn.",s1:"Starta",s1d:"Starta servern. Anteckna förstagångstoken.",s2:"Bli administratör",s2d:"Anslut och bli administratör med token.",s3:"Bjud in",s3d:"Dela anslutningsinformationen. Extern åtkomst kräver portvidarebefordran.",cap_v:"Inställningar per kanal",cap_d:"Standard 10 personer",admin_v:"Förstagångstoken",admin_d:"Flytta, sparka ut, stäng av"},
-vi:{meta:"Trò chuyện thoại tự lưu trữ. Hoàn toàn miễn phí.",lead1:"Trò chuyện thoại tự lưu trữ",lead2:"Không cần tài khoản. Hoàn toàn miễn phí.",alt:"Logo Zendo vẽ bằng các chấm",spec:"Thông số",selfhost:"Tự lưu trữ",share:"Màn hình và âm thanh màn hình",none:"Không có",free:"Hoàn toàn miễn phí",coming:"Sắp ra mắt",setup:"Thiết lập máy chủ",voice_share:"Giọng nói và màn hình",voice_share_d:"Cuộc gọi, chia sẻ màn hình, văn bản và tệp.",voice_d:"Hiển thị đang nói, tắt tiếng và vắng mặt",share_v:"Chia sẻ màn hình",share_d:"Độ phân giải, fps, kbps và âm thanh màn hình",proc_v:"Khử tiếng vang và tiếng ồn",proc_d:"Có thể bật/tắt",text_v:"Văn bản",text_d:"Luôn hiển thị",files_v:"Chia sẻ tệp",files_d:"Tối đa 64 MB",chan_v:"Mô tả, sức chứa, mật khẩu",chan_d:"Kênh tạm thời, giới hạn phát biểu",vol_v:"Theo từng người dùng",bookmark_v:"Lưu kết nối",bookmark_d:"Cửa sổ riêng",hotkey_v:"Tắt tiếng, vắng mặt, chia sẻ",hotkey_d:"Ngay cả khi đang chơi game",options_v:"Chung, phát lại, ghi âm",options_d:"Phím tắt, chia sẻ màn hình",reconnect_v:"Tự động kết nối lại",reconnect_d:"Quay lại kênh ban đầu",kbps_d:"Có thể đặt kbps",setup_d:"Khởi động máy chủ và kết nối theo tên.",s1:"Khởi động",s1d:"Khởi động máy chủ. Ghi lại mã thông báo lần đầu.",s2:"Trở thành quản trị viên",s2d:"Kết nối và trở thành quản trị viên bằng mã thông báo.",s3:"Mời",s3d:"Chia sẻ địa chỉ kết nối. Kết nối bên ngoài cần chuyển tiếp cổng.",cap_v:"Cài đặt theo từng kênh",cap_d:"Mặc định 10 người",admin_v:"Mã thông báo lần đầu",admin_d:"Di chuyển, đuổi, cấm"},
-tr:{meta:"Kendi sunucunuzda barındırılan sesli sohbet. Tamamen ücretsiz.",lead1:"Kendi sunucunuzda barındırılan sesli sohbet",lead2:"Hesap yok. Tamamen ücretsiz.",alt:"Noktalarla çizilmiş Zendo logosu",spec:"Özellikler",selfhost:"Kendi sunucunuzda barındırma",share:"Ekran ve ekran sesi",none:"Yok",free:"Tamamen ücretsiz",coming:"Yakında",setup:"Sunucu kur",voice_share:"Ses ve ekran",voice_share_d:"Aramalar, ekran paylaşımı, metin ve dosyalar.",voice_d:"Konuşma, sessize alma ve uzakta göstergesi",share_v:"Ekran paylaşımı",share_d:"Çözünürlük, fps, kbps ve ekran sesi",proc_v:"Yankı ve gürültü azaltma",proc_d:"Açılıp kapatılabilir",text_v:"Metin",text_d:"Her zaman görünür",files_v:"Dosya paylaşımı",files_d:"64 MB'ye kadar",chan_v:"Açıklama, kapasite, parola",chan_d:"Geçici kanallar, konuşma kısıtlaması",vol_v:"Kullanıcı başına",bookmark_v:"Bağlantıları kaydet",bookmark_d:"Ayrı pencere",hotkey_v:"Sessize alma, uzakta, paylaşım",hotkey_d:"Oyun sırasında bile",options_v:"Genel, oynatma, kayıt",options_d:"Kısayol tuşları, ekran paylaşımı",reconnect_v:"Otomatik yeniden bağlanma",reconnect_d:"Orijinal kanala dönüş",kbps_d:"kbps belirtilebilir",setup_d:"Sunucuyu başlatın ve adla bağlanın.",s1:"Başlat",s1d:"Sunucuyu başlatın. İlk belirteci not edin.",s2:"Yönetici ol",s2d:"Bağlanın ve belirteçle yönetici olun.",s3:"Davet et",s3d:"Bağlantı bilgisini paylaşın. Dış bağlantılar bağlantı noktası yönlendirmesi gerektirir.",cap_v:"Kanal başına ayarlar",cap_d:"Varsayılan 10 kişi",admin_v:"İlk belirteç",admin_d:"Taşı, at, yasakla"},
-cs:{meta:"Hlasový chat s vlastním hostingem. Zcela zdarma.",lead1:"Hlasový chat s vlastním hostingem",lead2:"Bez účtu. Zcela zdarma.",alt:"Logo Zendo nakreslené tečkami",spec:"Specifikace",selfhost:"Vlastní hosting",share:"Obrazovka a zvuk obrazovky",none:"Žádné",free:"Zcela zdarma",coming:"Připravuje se",setup:"Nastavit server",voice_share:"Hlas a obrazovka",voice_share_d:"Hovory, sdílení obrazovky, text a soubory.",voice_d:"Mluvení, ztlumení a zobrazení nepřítomnosti",share_v:"Sdílení obrazovky",share_d:"Rozlišení, fps, kbps a zvuk obrazovky",proc_v:"Potlačení ozvěny a šumu",proc_d:"Lze přepínat",text_v:"Text",text_d:"Vždy viditelný",files_v:"Sdílení souborů",files_d:"Až 64 MB",chan_v:"Popis, kapacita, heslo",chan_d:"Dočasné kanály, omezení mluvení",vol_v:"Pro každého uživatele",bookmark_v:"Ukládání připojení",bookmark_d:"Samostatné okno",hotkey_v:"Ztlumení, nepřítomnost, sdílení",hotkey_d:"I během hry",options_v:"Obecné, přehrávání, nahrávání",options_d:"Klávesové zkratky, sdílení obrazovky",reconnect_v:"Automatické opětovné připojení",reconnect_d:"Návrat do původního kanálu",kbps_d:"Lze nastavit kbps",setup_d:"Spusťte server a připojte se podle názvu.",s1:"Spustit",s1d:"Spusťte server. Poznamenejte si počáteční token.",s2:"Stát se správcem",s2d:"Připojte se a staňte se správcem pomocí tokenu.",s3:"Pozvat",s3d:"Předejte údaje o připojení. Externí připojení vyžadují přesměrování portů.",cap_v:"Nastavení pro každý kanál",cap_d:"Výchozí 10 osob",admin_v:"Počáteční token",admin_d:"Přesunout, vyhodit, zabanovat"},
-el:{meta:"Φωνητική συνομιλία με αυτοφιλοξενία. Εντελώς δωρεάν.",lead1:"Φωνητική συνομιλία με αυτοφιλοξενία",lead2:"Χωρίς λογαριασμό. Εντελώς δωρεάν.",alt:"Λογότυπο Zendo σχεδιασμένο με κουκκίδες",spec:"Προδιαγραφές",selfhost:"Αυτοφιλοξενία",share:"Οθόνη / ήχος οθόνης",none:"Κανένα",free:"Εντελώς δωρεάν",coming:"Σύντομα",setup:"Στήστε διακομιστή",voice_share:"Φωνή και οθόνη",voice_share_d:"Κλήσεις, κοινή χρήση οθόνης, κείμενο, αρχεία.",voice_d:"Ομιλία, σίγαση, ένδειξη απουσίας",share_v:"Κοινή χρήση οθόνης",share_d:"Ανάλυση, fps, kbps, ήχος οθόνης",proc_v:"Καταστολή ηχούς / θορύβου",proc_d:"Εναλλάξιμο",text_v:"Κείμενο",text_d:"Πάντα ορατό",files_v:"Κοινή χρήση αρχείων",files_d:"Έως 64MB",chan_v:"Περιγραφή, χωρητικότητα, κωδικός",chan_d:"Προσωρινά κανάλια, περιορισμοί ομιλίας",vol_v:"Ανά χρήστη",bookmark_v:"Αποθήκευση συνδέσεων",bookmark_d:"Ξεχωριστό παράθυρο",hotkey_v:"Σίγαση, απουσία, κοινή χρήση",hotkey_d:"Ακόμη και στο παιχνίδι",options_v:"Γενικά, αναπαραγωγή, εγγραφή",options_d:"Πλήκτρα συντόμευσης, κοινή χρήση οθόνης",reconnect_v:"Αυτόματη επανασύνδεση",reconnect_d:"Επιστροφή στο αρχικό κανάλι",kbps_d:"Ρύθμιση kbps",setup_d:"Ξεκινήστε τον διακομιστή, συνδεθείτε με όνομα.",s1:"Εκκίνηση",s1d:"Ξεκινήστε τον διακομιστή. Σημειώστε το αρχικό token.",s2:"Γίνετε διαχειριστής",s2d:"Συνδεθείτε και γίνετε διαχειριστής με το token.",s3:"Προσκαλέστε",s3d:"Δώστε τα στοιχεία σύνδεσης. Εξωτερική σύνδεση με προώθηση θύρας.",cap_v:"Ρύθμιση ανά κανάλι",cap_d:"Προεπιλογή 10 άτομα",admin_v:"Αρχικό token",admin_d:"Μετακίνηση, αποβολή, BAN"},
-bg:{meta:"Самостоятелно хостван гласов чат. Напълно безплатен.",lead1:"Самостоятелно хостван гласов чат",lead2:"Без акаунт. Напълно безплатен.",alt:"Лого на Zendo, нарисувано с точки",spec:"Спецификации",selfhost:"Самостоятелен хостинг",share:"Екран / звук от екрана",none:"Няма",free:"Напълно безплатно",coming:"Очаквайте скоро",setup:"Създайте сървър",voice_share:"Глас и екран",voice_share_d:"Разговори, споделяне на екран, текст, файлове.",voice_d:"Говорене, заглушаване, статус отсъстващ",share_v:"Споделяне на екран",share_d:"Резолюция, fps, kbps, звук от екрана",proc_v:"Потискане на ехо / шум",proc_d:"Превключваемо",text_v:"Текст",text_d:"Винаги видим",files_v:"Споделяне на файлове",files_d:"До 64MB",chan_v:"Описание, капацитет, парола",chan_d:"Временни канали, ограничения за говорене",vol_v:"За всеки потребител",bookmark_v:"Запазване на връзки",bookmark_d:"Отделен прозорец",hotkey_v:"Заглушаване, отсъствие, споделяне",hotkey_d:"Дори в игра",options_v:"Общи, възпроизвеждане, запис",options_d:"Бързи клавиши, споделяне на екран",reconnect_v:"Автоматично повторно свързване",reconnect_d:"Връщане в първоначалния канал",kbps_d:"Настройка на kbps",setup_d:"Стартирайте сървъра, свържете се по име.",s1:"Стартиране",s1d:"Стартирайте сървъра. Запишете първоначалния токен.",s2:"Станете администратор",s2d:"Свържете се и станете администратор с токена.",s3:"Поканете",s3d:"Дайте данните за връзка. Външна връзка чрез пренасочване на порт.",cap_v:"Настройка за всеки канал",cap_d:"По подразбиране 10 души",admin_v:"Първоначален токен",admin_d:"Преместване, изхвърляне, BAN"},
-ru:{meta:"Самостоятельно размещаемый голосовой чат. Полностью бесплатно.",lead1:"Самостоятельно размещаемый голосовой чат",lead2:"Без аккаунта. Полностью бесплатно.",alt:"Логотип Zendo, нарисованный точками",spec:"Характеристики",selfhost:"Самостоятельное размещение",share:"Экран / звук экрана",none:"Нет",free:"Полностью бесплатно",coming:"Скоро",setup:"Запустить сервер",voice_share:"Голос и экран",voice_share_d:"Звонки, демонстрация экрана, текст, файлы.",voice_d:"Речь, отключение микрофона, статус отсутствия",share_v:"Демонстрация экрана",share_d:"Разрешение, fps, kbps, звук экрана",proc_v:"Подавление эха / шума",proc_d:"Можно переключать",text_v:"Текст",text_d:"Всегда виден",files_v:"Обмен файлами",files_d:"До 64MB",chan_v:"Описание, вместимость, пароль",chan_d:"Временные каналы, ограничения речи",vol_v:"Для каждого пользователя",bookmark_v:"Сохранение подключений",bookmark_d:"Отдельное окно",hotkey_v:"Микрофон, отсутствие, демонстрация",hotkey_d:"Даже в игре",options_v:"Общие, воспроизведение, запись",options_d:"Горячие клавиши, демонстрация экрана",reconnect_v:"Автопереподключение",reconnect_d:"Возврат в исходный канал",kbps_d:"Можно указать kbps",setup_d:"Запустите сервер, подключитесь по имени.",s1:"Запустить",s1d:"Запустите сервер. Запишите первый токен.",s2:"Стать администратором",s2d:"Подключитесь и станьте администратором по токену.",s3:"Пригласить",s3d:"Передайте данные подключения. Внешнее подключение через проброс порта.",cap_v:"Настройка для каждого канала",cap_d:"По умолчанию 10 человек",admin_v:"Первый токен",admin_d:"Перемещение, кик, BAN"},
-uk:{meta:"Голосовий чат із власним хостингом. Повністю безкоштовно.",lead1:"Голосовий чат із власним хостингом",lead2:"Без облікового запису. Повністю безкоштовно.",alt:"Логотип Zendo, намальований крапками",spec:"Характеристики",selfhost:"Власний хостинг",share:"Екран / звук екрана",none:"Немає",free:"Повністю безкоштовно",coming:"Незабаром",setup:"Запустити сервер",voice_share:"Голос і екран",voice_share_d:"Дзвінки, демонстрація екрана, текст, файли.",voice_d:"Мовлення, вимкнення мікрофона, статус відсутності",share_v:"Демонстрація екрана",share_d:"Роздільна здатність, fps, kbps, звук екрана",proc_v:"Пригнічення луни / шуму",proc_d:"Можна перемикати",text_v:"Текст",text_d:"Завжди видно",files_v:"Обмін файлами",files_d:"До 64MB",chan_v:"Опис, місткість, пароль",chan_d:"Тимчасові канали, обмеження мовлення",vol_v:"Для кожного користувача",bookmark_v:"Збереження підключень",bookmark_d:"Окреме вікно",hotkey_v:"Мікрофон, відсутність, демонстрація",hotkey_d:"Навіть у грі",options_v:"Загальні, відтворення, запис",options_d:"Гарячі клавіші, демонстрація екрана",reconnect_v:"Автоперепідключення",reconnect_d:"Повернення до початкового каналу",kbps_d:"Можна вказати kbps",setup_d:"Запустіть сервер, підключіться за назвою.",s1:"Запустити",s1d:"Запустіть сервер. Запишіть перший токен.",s2:"Стати адміністратором",s2d:"Підключіться та станьте адміністратором за токеном.",s3:"Запросити",s3d:"Передайте дані підключення. Зовнішнє підключення через перенаправлення порту.",cap_v:"Налаштування для кожного каналу",cap_d:"За замовчуванням 10 осіб",admin_v:"Перший токен",admin_d:"Переміщення, кік, BAN"},
-hi:{meta:"सेल्फ-होस्टेड वॉइस चैट। पूरी तरह मुफ़्त।",lead1:"सेल्फ-होस्टेड वॉइस चैट",lead2:"कोई खाता नहीं। पूरी तरह मुफ़्त।",alt:"बिंदुओं से बना Zendo लोगो",spec:"विवरण",selfhost:"सेल्फ-होस्ट",share:"स्क्रीन / स्क्रीन ऑडियो",none:"कोई नहीं",free:"पूरी तरह मुफ़्त",coming:"जल्द आ रहा है",setup:"सर्वर लगाएँ",voice_share:"आवाज़ और स्क्रीन",voice_share_d:"कॉल, स्क्रीन शेयर, टेक्स्ट, फ़ाइलें।",voice_d:"बोलना, म्यूट, अनुपस्थिति संकेत",share_v:"स्क्रीन शेयर",share_d:"रिज़ॉल्यूशन, fps, kbps, स्क्रीन ऑडियो",proc_v:"इको / शोर दमन",proc_d:"बदला जा सकता है",text_v:"टेक्स्ट",text_d:"हमेशा दिखता है",files_v:"फ़ाइल साझा करना",files_d:"64MB तक",chan_v:"विवरण, क्षमता, पासवर्ड",chan_d:"अस्थायी चैनल, बोलने पर प्रतिबंध",vol_v:"हर उपयोगकर्ता के लिए",bookmark_v:"कनेक्शन सहेजें",bookmark_d:"अलग विंडो",hotkey_v:"म्यूट, अनुपस्थित, शेयर",hotkey_d:"गेम में भी",options_v:"सामान्य, प्लेबैक, रिकॉर्डिंग",options_d:"हॉटकी, स्क्रीन शेयर",reconnect_v:"ऑटो रीकनेक्ट",reconnect_d:"मूल चैनल पर वापसी",kbps_d:"kbps तय किया जा सकता है",setup_d:"सर्वर चालू करें, नाम से कनेक्ट करें।",s1:"चालू करें",s1d:"सर्वर चालू करें। पहला टोकन नोट करें।",s2:"एडमिन बनें",s2d:"कनेक्ट करें और टोकन से एडमिन बनें।",s3:"आमंत्रित करें",s3d:"कनेक्शन जानकारी दें। बाहरी कनेक्शन के लिए पोर्ट फ़ॉरवर्डिंग।",cap_v:"हर चैनल के लिए सेटिंग",cap_d:"डिफ़ॉल्ट 10 लोग",admin_v:"पहला टोकन",admin_d:"स्थानांतरण, किक, BAN"},
-th:{meta:"แชทเสียงโฮสต์เอง ฟรีทั้งหมด",lead1:"แชทเสียงโฮสต์เอง",lead2:"ไม่ต้องมีบัญชี ฟรีทั้งหมด",alt:"โลโก้ Zendo วาดด้วยจุด",spec:"สเปก",selfhost:"โฮสต์เอง",share:"หน้าจอ / เสียงหน้าจอ",none:"ไม่มี",free:"ฟรีทั้งหมด",coming:"เร็ว ๆ นี้",setup:"ตั้งเซิร์ฟเวอร์",voice_share:"เสียงและหน้าจอ",voice_share_d:"โทร แชร์หน้าจอ ข้อความ ไฟล์",voice_d:"พูด ปิดเสียง แสดงสถานะไม่อยู่",share_v:"แชร์หน้าจอ",share_d:"ความละเอียด fps kbps เสียงหน้าจอ",proc_v:"ลดเสียงสะท้อน / เสียงรบกวน",proc_d:"สลับได้",text_v:"ข้อความ",text_d:"แสดงตลอด",files_v:"แชร์ไฟล์",files_d:"สูงสุด 64MB",chan_v:"คำอธิบาย จำนวนคน รหัสผ่าน",chan_d:"ช่องชั่วคราว จำกัดการพูด",vol_v:"แยกตามผู้ใช้",bookmark_v:"บันทึกการเชื่อมต่อ",bookmark_d:"หน้าต่างแยก",hotkey_v:"ปิดเสียง ไม่อยู่ แชร์",hotkey_d:"แม้ในเกม",options_v:"ทั่วไป เล่นเสียง บันทึกเสียง",options_d:"ปุ่มลัด แชร์หน้าจอ",reconnect_v:"เชื่อมต่อใหม่อัตโนมัติ",reconnect_d:"กลับช่องเดิม",kbps_d:"กำหนด kbps ได้",setup_d:"เริ่มเซิร์ฟเวอร์ เชื่อมต่อด้วยชื่อ",s1:"เริ่ม",s1d:"เริ่มเซิร์ฟเวอร์ จดโทเค็นครั้งแรก",s2:"เป็นผู้ดูแล",s2d:"เชื่อมต่อและเป็นผู้ดูแลด้วยโทเค็น",s3:"เชิญ",s3d:"ส่งข้อมูลการเชื่อมต่อ การเชื่อมต่อภายนอกใช้การส่งต่อพอร์ต",cap_v:"ตั้งค่าแยกตามช่อง",cap_d:"ค่าเริ่มต้น 10 คน",admin_v:"โทเค็นครั้งแรก",admin_d:"ย้าย เตะ BAN"},
-zh:{meta:"自托管语音聊天。完全免费。",lead1:"自托管语音聊天",lead2:"无需账号。完全免费。",alt:"由圆点绘制的 Zendo 标志",spec:"规格",selfhost:"自托管",share:"屏幕・屏幕音频",none:"无",free:"完全免费",coming:"即将推出",setup:"搭建服务器",voice_share:"语音与屏幕",voice_share_d:"通话・屏幕共享・文本・文件。",voice_d:"发言・静音・离开状态",share_v:"屏幕共享",share_d:"分辨率・fps・kbps・屏幕音频",proc_v:"回声／噪声抑制",proc_d:"可切换",text_v:"文本",text_d:"始终显示",files_v:"文件共享",files_d:"最高 64MB",chan_v:"说明・人数上限・密码",chan_d:"临时频道・发言限制",vol_v:"按用户设置",bookmark_v:"保存连接",bookmark_d:"专用窗口",hotkey_v:"静音・离开・共享",hotkey_d:"游戏中也可使用",options_v:"常规・播放・录音",options_d:"快捷键・屏幕共享",reconnect_v:"自动重连",reconnect_d:"返回原频道",kbps_d:"可指定 kbps",setup_d:"启动服务器，用名称连接。",s1:"启动",s1d:"启动服务器。记下首次令牌。",s2:"成为管理员",s2d:"连接后，用令牌成为管理员。",s3:"邀请",s3d:"分享连接信息。外部连接需端口转发。",cap_v:"按频道设置",cap_d:"默认 10 人",admin_v:"首次令牌",admin_d:"移动・踢出・BAN"},
-"zh-TW":{meta:"自架語音聊天。完全免費。",lead1:"自架語音聊天",lead2:"免帳號。完全免費。",alt:"以圓點繪製的 Zendo 標誌",spec:"規格",selfhost:"自架",share:"螢幕・螢幕音訊",none:"無",free:"完全免費",coming:"即將推出",setup:"架設伺服器",voice_share:"語音與螢幕",voice_share_d:"通話・螢幕分享・文字・檔案。",voice_d:"發言・靜音・離開狀態",share_v:"螢幕分享",share_d:"解析度・fps・kbps・螢幕音訊",proc_v:"回音／噪音抑制",proc_d:"可切換",text_v:"文字",text_d:"常駐顯示",files_v:"檔案分享",files_d:"最高 64MB",chan_v:"說明・人數上限・密碼",chan_d:"臨時頻道・發言限制",vol_v:"依使用者設定",bookmark_v:"儲存連線",bookmark_d:"專用視窗",hotkey_v:"靜音・離開・分享",hotkey_d:"遊戲中也可使用",options_v:"一般・播放・錄音",options_d:"快捷鍵・螢幕分享",reconnect_v:"自動重新連線",reconnect_d:"回到原頻道",kbps_d:"可指定 kbps",setup_d:"啟動伺服器，以名稱連線。",s1:"啟動",s1d:"啟動伺服器。記下首次權杖。",s2:"成為管理員",s2d:"連線後，以權杖成為管理員。",s3:"邀請",s3d:"提供連線資訊。外部連線需連接埠轉送。",cap_v:"依頻道設定",cap_d:"預設 10 人",admin_v:"首次權杖",admin_d:"移動・踢出・BAN"},
-ko:{meta:"셀프호스팅 음성 채팅. 완전 무료.",lead1:"셀프호스팅 음성 채팅",lead2:"계정 없음. 완전 무료.",alt:"점으로 그린 Zendo 로고",spec:"사양",selfhost:"셀프호스팅",share:"화면・화면 오디오",none:"없음",free:"완전 무료",coming:"준비 중",setup:"서버 세우기",voice_share:"음성과 화면",voice_share_d:"통화・화면 공유・텍스트・파일.",voice_d:"발언・음소거・자리 비움 표시",share_v:"화면 공유",share_d:"해상도・fps・kbps・화면 오디오",proc_v:"에코／노이즈 억제",proc_d:"전환 가능",text_v:"텍스트",text_d:"항상 표시",files_v:"파일 공유",files_d:"최대 64MB",chan_v:"설명・정원・비밀번호",chan_d:"임시 채널・발언 제한",vol_v:"사용자별",bookmark_v:"접속처 저장",bookmark_d:"전용 창",hotkey_v:"음소거・자리 비움・공유",hotkey_d:"게임 중에도",options_v:"일반・재생・녹음",options_d:"단축키・화면 공유",reconnect_v:"자동 재접속",reconnect_d:"원래 채널로 복귀",kbps_d:"kbps 지정 가능",setup_d:"서버를 실행하고 이름으로 접속.",s1:"실행하기",s1d:"서버 실행. 첫 토큰 기록.",s2:"관리자 되기",s2d:"접속하고 토큰으로 관리자 되기.",s3:"초대하기",s3d:"접속처 전달. 외부 접속은 포트 포워딩.",cap_v:"채널별 설정",cap_d:"기본 10명",admin_v:"첫 토큰",admin_d:"이동・킥・BAN"}
-};
-const LANG_NAMES={ja:"日本語",en:"English",da:"Dansk",de:"Deutsch",es:"Español",fr:"Français",hr:"Hrvatski",it:"Italiano",lt:"Lietuvių",hu:"Magyar",nl:"Nederlands",no:"Norsk",pl:"Polski",pt:"Português",ro:"Română",fi:"Suomi",sv:"Svenska",vi:"Tiếng Việt",tr:"Türkçe",cs:"Čeština",el:"Ελληνικά",bg:"Български",ru:"Русский",uk:"Українська",hi:"हिन्दी",th:"ไทย",zh:"简体中文","zh-TW":"繁體中文",ko:"한국어"};
+const I18N={"ja":{"meta":"セルフホスト型ボイスチャット。完全無料。","lead1":"セルフホスト型ボイスチャット","coming":"準備中"},"en":{"meta":"Self-hosted voice chat. Completely free.","lead1":"Self-hosted voice chat","coming":"Coming soon"},"da":{"meta":"Selvhostet stemmechat. Helt gratis.","lead1":"Selvhostet stemmechat","coming":"Kommer snart"},"de":{"meta":"Selbst gehosteter Voice-Chat. Komplett kostenlos.","lead1":"Selbst gehosteter Voice-Chat","coming":"In Vorbereitung"},"es":{"meta":"Chat de voz autoalojado. Totalmente gratis.","lead1":"Chat de voz autoalojado","coming":"Próximamente"},"fr":{"meta":"Chat vocal auto-hébergé. Entièrement gratuit.","lead1":"Chat vocal auto-hébergé","coming":"Bientôt"},"hr":{"meta":"Samostalno hostani glasovni chat. Potpuno besplatno.","lead1":"Samostalno hostani glasovni chat","coming":"U pripremi"},"it":{"meta":"Chat vocale self-hosted. Completamente gratuita.","lead1":"Chat vocale self-hosted","coming":"In arrivo"},"lt":{"meta":"Savarankiškai talpinamas balso pokalbis. Visiškai nemokama.","lead1":"Savarankiškai talpinamas balso pokalbis","coming":"Ruošiama"},"hu":{"meta":"Önállóan üzemeltetett hangcsevegés. Teljesen ingyenes.","lead1":"Önállóan üzemeltetett hangcsevegés","coming":"Hamarosan"},"nl":{"meta":"Zelfgehoste voicechat. Volledig gratis.","lead1":"Zelfgehoste voicechat","coming":"Binnenkort"},"no":{"meta":"Selvhostet stemmechat. Helt gratis.","lead1":"Selvhostet stemmechat","coming":"Kommer snart"},"pl":{"meta":"Czat głosowy hostowany samodzielnie. Całkowicie darmowy.","lead1":"Czat głosowy hostowany samodzielnie","coming":"W przygotowaniu"},"pt":{"meta":"Chat de voz auto-hospedado. Totalmente gratuito.","lead1":"Chat de voz auto-hospedado","coming":"Em breve"},"ro":{"meta":"Chat vocal auto-găzduit. Complet gratuit.","lead1":"Chat vocal auto-găzduit","coming":"În pregătire"},"fi":{"meta":"Itse isännöity äänikeskustelu. Täysin ilmainen.","lead1":"Itse isännöity äänikeskustelu","coming":"Tulossa pian"},"sv":{"meta":"Självhostad röstchatt. Helt gratis.","lead1":"Självhostad röstchatt","coming":"Kommer snart"},"vi":{"meta":"Trò chuyện thoại tự lưu trữ. Hoàn toàn miễn phí.","lead1":"Trò chuyện thoại tự lưu trữ","coming":"Sắp ra mắt"},"tr":{"meta":"Kendi sunucunuzda barındırılan sesli sohbet. Tamamen ücretsiz.","lead1":"Kendi sunucunuzda barındırılan sesli sohbet","coming":"Yakında"},"cs":{"meta":"Hlasový chat s vlastním hostingem. Zcela zdarma.","lead1":"Hlasový chat s vlastním hostingem","coming":"Připravuje se"},"el":{"meta":"Φωνητική συνομιλία με αυτοφιλοξενία. Εντελώς δωρεάν.","lead1":"Φωνητική συνομιλία με αυτοφιλοξενία","coming":"Σύντομα"},"bg":{"meta":"Самостоятелно хостван гласов чат. Напълно безплатен.","lead1":"Самостоятелно хостван гласов чат","coming":"Очаквайте скоро"},"ru":{"meta":"Самостоятельно размещаемый голосовой чат. Полностью бесплатно.","lead1":"Самостоятельно размещаемый голосовой чат","coming":"Скоро"},"uk":{"meta":"Голосовий чат із власним хостингом. Повністю безкоштовно.","lead1":"Голосовий чат із власним хостингом","coming":"Незабаром"},"hi":{"meta":"सेल्फ-होस्टेड वॉइस चैट। पूरी तरह मुफ़्त।","lead1":"सेल्फ-होस्टेड वॉइस चैट","coming":"जल्द आ रहा है"},"th":{"meta":"แชทเสียงโฮสต์เอง ฟรีทั้งหมด","lead1":"แชทเสียงโฮสต์เอง","coming":"เร็ว ๆ นี้"},"zh":{"meta":"自托管语音聊天。完全免费。","lead1":"自托管语音聊天","coming":"即将推出"},"zh-TW":{"meta":"自架語音聊天。完全免費。","lead1":"自架語音聊天","coming":"即將推出"},"ko":{"meta":"셀프호스팅 음성 채팅. 완전 무료.","lead1":"셀프호스팅 음성 채팅","coming":"준비 중"}};
+const LANG_NAMES={"ja":"日本語","en":"English","da":"Dansk","de":"Deutsch","es":"Español","fr":"Français","hr":"Hrvatski","it":"Italiano","lt":"Lietuvių","hu":"Magyar","nl":"Nederlands","no":"Norsk","pl":"Polski","pt":"Português","ro":"Română","fi":"Suomi","sv":"Svenska","vi":"Tiếng Việt","tr":"Türkçe","cs":"Čeština","el":"Ελληνικά","bg":"Български","ru":"Русский","uk":"Українська","hi":"हिन्दी","th":"ไทย","zh":"简体中文","zh-TW":"繁體中文","ko":"한국어"};
 function pickLang(){
   const saved=localStorage.getItem("zendo-lang");
   if(saved&&I18N[saved])return saved;
@@ -279,7 +121,6 @@ function applyLang(code){
   const t=I18N[code]||I18N.en;
   document.documentElement.lang=code;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(v)el.textContent=v;});
-  document.querySelectorAll("[data-i18n-alt]").forEach(el=>{const v=t[el.dataset.i18nAlt];if(v)el.alt=v;});
   const m=document.getElementById("meta-desc");if(m&&t.meta)m.content=t.meta;
   const sel=document.getElementById("lang");if(sel)sel.value=code;
 }
