@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zendo</title>
+<title>Sonaris</title>
 <link rel="icon" href="assets/favicon.svg?v=white" type="image/svg+xml">
 <meta name="description" id="meta-desc" content="セルフホスト型ボイスチャット。完全無料。">
 <style>
@@ -85,7 +85,7 @@ figure img{
 <div class="wrap">
 
 <header>
-  <div class="logo">ZENDO<i>.</i></div>
+  <div class="logo">SONARIS<i>.</i></div>
   <select id="lang" aria-label="Language"></select>
 </header>
 
@@ -97,7 +97,7 @@ figure img{
     </div>
   </div>
   <figure>
-    <img id="client-img" src="assets/client-ja.png" alt="Zendo">
+    <img id="client-img" src="assets/client-ja.png" alt="Sonaris">
   </figure>
 </main>
 
@@ -106,7 +106,7 @@ figure img{
 const I18N={"ja":{"meta":"セルフホスト型ボイスチャット。完全無料。","lead1":"セルフホスト型ボイスチャット","coming":"準備中"},"en":{"meta":"Self-hosted voice chat. Completely free.","lead1":"Self-hosted voice chat","coming":"Coming soon"},"da":{"meta":"Selvhostet stemmechat. Helt gratis.","lead1":"Selvhostet stemmechat","coming":"Kommer snart"},"de":{"meta":"Selbst gehosteter Voice-Chat. Komplett kostenlos.","lead1":"Selbst gehosteter Voice-Chat","coming":"In Vorbereitung"},"es":{"meta":"Chat de voz autoalojado. Totalmente gratis.","lead1":"Chat de voz autoalojado","coming":"Próximamente"},"fr":{"meta":"Chat vocal auto-hébergé. Entièrement gratuit.","lead1":"Chat vocal auto-hébergé","coming":"Bientôt"},"hr":{"meta":"Samostalno hostani glasovni chat. Potpuno besplatno.","lead1":"Samostalno hostani glasovni chat","coming":"U pripremi"},"it":{"meta":"Chat vocale self-hosted. Completamente gratuita.","lead1":"Chat vocale self-hosted","coming":"In arrivo"},"lt":{"meta":"Savarankiškai talpinamas balso pokalbis. Visiškai nemokama.","lead1":"Savarankiškai talpinamas balso pokalbis","coming":"Ruošiama"},"hu":{"meta":"Önállóan üzemeltetett hangcsevegés. Teljesen ingyenes.","lead1":"Önállóan üzemeltetett hangcsevegés","coming":"Hamarosan"},"nl":{"meta":"Zelfgehoste voicechat. Volledig gratis.","lead1":"Zelfgehoste voicechat","coming":"Binnenkort"},"no":{"meta":"Selvhostet stemmechat. Helt gratis.","lead1":"Selvhostet stemmechat","coming":"Kommer snart"},"pl":{"meta":"Czat głosowy hostowany samodzielnie. Całkowicie darmowy.","lead1":"Czat głosowy hostowany samodzielnie","coming":"W przygotowaniu"},"pt":{"meta":"Chat de voz auto-hospedado. Totalmente gratuito.","lead1":"Chat de voz auto-hospedado","coming":"Em breve"},"ro":{"meta":"Chat vocal auto-găzduit. Complet gratuit.","lead1":"Chat vocal auto-găzduit","coming":"În pregătire"},"fi":{"meta":"Itse isännöity äänikeskustelu. Täysin ilmainen.","lead1":"Itse isännöity äänikeskustelu","coming":"Tulossa pian"},"sv":{"meta":"Självhostad röstchatt. Helt gratis.","lead1":"Självhostad röstchatt","coming":"Kommer snart"},"vi":{"meta":"Trò chuyện thoại tự lưu trữ. Hoàn toàn miễn phí.","lead1":"Trò chuyện thoại tự lưu trữ","coming":"Sắp ra mắt"},"tr":{"meta":"Kendi sunucunuzda barındırılan sesli sohbet. Tamamen ücretsiz.","lead1":"Kendi sunucunuzda barındırılan sesli sohbet","coming":"Yakında"},"cs":{"meta":"Hlasový chat s vlastním hostingem. Zcela zdarma.","lead1":"Hlasový chat s vlastním hostingem","coming":"Připravuje se"},"el":{"meta":"Φωνητική συνομιλία με αυτοφιλοξενία. Εντελώς δωρεάν.","lead1":"Φωνητική συνομιλία με αυτοφιλοξενία","coming":"Σύντομα"},"bg":{"meta":"Самостоятелно хостван гласов чат. Напълно безплатен.","lead1":"Самостоятелно хостван гласов чат","coming":"Очаквайте скоро"},"ru":{"meta":"Самостоятельно размещаемый голосовой чат. Полностью бесплатно.","lead1":"Самостоятельно размещаемый голосовой чат","coming":"Скоро"},"uk":{"meta":"Голосовий чат із власним хостингом. Повністю безкоштовно.","lead1":"Голосовий чат із власним хостингом","coming":"Незабаром"},"hi":{"meta":"सेल्फ-होस्टेड वॉइस चैट। पूरी तरह मुफ़्त।","lead1":"सेल्फ-होस्टेड वॉइस चैट","coming":"जल्द आ रहा है"},"th":{"meta":"แชทเสียงโฮสต์เอง ฟรีทั้งหมด","lead1":"แชทเสียงโฮสต์เอง","coming":"เร็ว ๆ นี้"},"zh":{"meta":"自托管语音聊天。完全免费。","lead1":"自托管语音聊天","coming":"即将推出"},"zh-TW":{"meta":"自架語音聊天。完全免費。","lead1":"自架語音聊天","coming":"即將推出"},"ko":{"meta":"셀프호스팅 음성 채팅. 완전 무료.","lead1":"셀프호스팅 음성 채팅","coming":"준비 중"}};
 const LANG_NAMES={"ja":"日本語","en":"English","da":"Dansk","de":"Deutsch","es":"Español","fr":"Français","hr":"Hrvatski","it":"Italiano","lt":"Lietuvių","hu":"Magyar","nl":"Nederlands","no":"Norsk","pl":"Polski","pt":"Português","ro":"Română","fi":"Suomi","sv":"Svenska","vi":"Tiếng Việt","tr":"Türkçe","cs":"Čeština","el":"Ελληνικά","bg":"Български","ru":"Русский","uk":"Українська","hi":"हिन्दी","th":"ไทย","zh":"简体中文","zh-TW":"繁體中文","ko":"한국어"};
 function pickLang(){
-  const saved=localStorage.getItem("zendo-lang");
+  const saved=localStorage.getItem("sonaris-lang")||localStorage.getItem("zendo-lang");
   if(saved&&I18N[saved])return saved;
   const prefs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"];
   for(const p of prefs){
@@ -132,7 +132,7 @@ function applyLang(code){
     for(const code of Object.keys(LANG_NAMES)){
       const o=document.createElement("option");o.value=code;o.textContent=LANG_NAMES[code];sel.appendChild(o);
     }
-    sel.addEventListener("change",()=>{localStorage.setItem("zendo-lang",sel.value);applyLang(sel.value);});
+    sel.addEventListener("change",()=>{localStorage.setItem("sonaris-lang",sel.value);applyLang(sel.value);});
   }
   applyLang(pickLang());
 })();
