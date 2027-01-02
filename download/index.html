@@ -42,14 +42,6 @@ h1{margin:clamp(28px,6vh,56px) 0 8px; font-size:clamp(26px,3.4vw,38px); color:va
   display:inline-block; text-align:center; padding:12px 24px; border-radius:999px; margin-top:auto;
   font-weight:700; font-size:15px; text-decoration:none; background:var(--blue); border:2px solid var(--blue); color:#fff;
 }
-section{margin-top:clamp(32px,6vh,56px)}
-section h2{font-size:18px; margin:0 0 14px}
-ol{margin:0; padding-left:1.4em; line-height:2; font-size:15px}
-code{
-  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace; font-size:13px;
-  background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:2px 7px;
-}
-.note{color:var(--muted); font-size:13px; line-height:1.8; margin-top:14px}
 @media (max-width:820px){
   .cards{grid-template-columns:1fr}
 }
@@ -93,16 +85,6 @@ code{
     <a class="btn" href="https://github.com/daihonnou/Sonaris/releases/download/v0.1.0/sonaris-server-0.1.0-linux-x86_64.tar.gz" data-ja="ダウンロード" data-en="Download">ダウンロード</a>
   </div>
 </div>
-
-<section>
-  <h2 data-ja="使い方" data-en="Getting started">使い方</h2>
-  <ol>
-    <li data-ja-html="サーバーを起動する。&nbsp;<code>sonaris-server.exe</code>" data-en-html="Start the server.&nbsp;<code>sonaris-server.exe</code>">サーバーを起動する。&nbsp;<code>sonaris-server.exe</code></li>
-    <li data-ja="初回起動時に表示されるトークンが、管理者パスワードになります。" data-en="The token shown on first start becomes the admin password.">初回起動時に表示されるトークンが、管理者パスワードになります。</li>
-    <li data-ja-html="クライアントで名前を入れて、サーバーのアドレスに接続する。&nbsp;<code>sonaris://host:47612</code>" data-en-html="Enter a name in the client and connect to the server address.&nbsp;<code>sonaris://host:47612</code>">クライアントで名前を入れて、サーバーのアドレスに接続する。&nbsp;<code>sonaris://host:47612</code></li>
-  </ol>
-  <p class="note" data-ja="外部から接続する場合は、TCP 47612 と UDP 47613〜47712 のポート転送が必要です。" data-en="For connections from outside, forward TCP 47612 and UDP 47613–47712.">外部から接続する場合は、TCP 47612 と UDP 47613〜47712 のポート転送が必要です。</p>
-</section>
 
 </div>
 <script>
